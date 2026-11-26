@@ -83,10 +83,10 @@ export default function FieldCard({
       } ${className}`}
     >
       {/* 4 subtle pixel brass corner nails */}
-      <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 h-1.5 w-1.5 bg-desk-border/55" />
-      <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 h-1.5 w-1.5 bg-desk-border/55" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-1.5 w-1.5 bg-desk-border/55" />
-      <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 h-1.5 w-1.5 bg-desk-border/55" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
+      <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
 
       <div
         aria-hidden="true"

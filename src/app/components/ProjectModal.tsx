@@ -78,7 +78,7 @@ export default function ProjectModal({
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded-[3px] border border-desk-border/70 bg-desk-muted px-2.5 py-0.5 font-mono text-xs text-desk-ink-muted"
+                      className="rounded-[3px] border border-desk-border bg-desk-muted px-2.5 py-0.5 font-mono text-xs text-desk-ink-muted"
                     >
                       {t}
                     </span>
@@ -86,7 +86,7 @@ export default function ProjectModal({
                 </div>
 
                 {(project.liveUrl || project.link || project.pdf) && (
-                  <div className="mt-6 flex flex-wrap gap-2.5 border-t-2 border-desk-border/50 pt-4">
+                  <div className="mt-6 flex flex-wrap gap-2.5 border-t-2 border-desk-border pt-4">
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}

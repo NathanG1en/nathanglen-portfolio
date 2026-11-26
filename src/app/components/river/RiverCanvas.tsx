@@ -11,6 +11,7 @@ import {
   drawPixelWalker,
   drawStoneBridge,
   drawWoodenBoat,
+  drawWoodenBridge,
   pxCircle,
   pxRect,
 } from "./pixelSprites";
@@ -24,6 +25,7 @@ interface RiverCanvasProps {
   activeStopId: string | null;
   onProgressChange: (p: number) => void;
   onStopSelect: (stop: RiverStop) => void;
+  onWalkerStopNear: (stop: RiverStop) => void;
   onExitBoat: () => void;
   onBoardBoat: () => void;
   onEnterDeck: () => void;
@@ -57,6 +59,12 @@ const WORLD_LENGTH = 2600;
 const MAX_RIPPLES = 12;
 const MAX_WAKE = 48;
 
+const BRIDGES: { t: number; kind: "wood" | "stone" }[] = [
+  { t: 0.17, kind: "wood" },
+  { t: 0.52, kind: "stone" },
+  { t: 0.85, kind: "wood" },
+];
+
 export function riverCenterX(wy: number, viewW: number): number {
   const amp = Math.min(viewW * 0.2, 72);
   return (
@@ -70,6 +78,14 @@ export function riverHalfWidth(wy: number): number {
   return 34 + Math.sin(wy * 0.0055 + 1.1) * 7;
 }
 
+function isOnBridge(wy: number): boolean {
+  for (const b of BRIDGES) {
+    const bWy = 60 + b.t * (WORLD_LENGTH - 140);
+    if (Math.abs(wy - bWy) <= 10) return true;
+  }
+  return false;
+}
+
 export default function RiverCanvas({
   isDark,
   progress,
@@ -79,6 +95,7 @@ export default function RiverCanvas({
   activeStopId,
   onProgressChange,
   onStopSelect,
+  onWalkerStopNear,
   onBoardBoat,
   onEnterDeck,
 }: RiverCanvasProps) {
@@ -103,6 +120,7 @@ export default function RiverCanvas({
     stepPhase: 0,
     isWalking: false,
     enteredDeck: false,
+    lastNearStopId: null as string | null,
   });
 
   stateRef.current.targetProgress = targetProgress;
@@ -110,12 +128,12 @@ export default function RiverCanvas({
   stateRef.current.isDark = isDark;
   stateRef.current.activeStopId = activeStopId;
 
-  // When toggling into onFoot mode, place walker on the nearest bank/dock beside the boat
   useEffect(() => {
     const prev = stateRef.current.onFoot;
     stateRef.current.onFoot = onFoot;
     stateRef.current.enteredDeck = false;
     stateRef.current.walkTarget = null;
+    stateRef.current.lastNearStopId = null;
 
     if (onFoot && !prev) {
       const canvas = canvasRef.current;
@@ -123,7 +141,6 @@ export default function RiverCanvas({
       const boatWy = 60 + stateRef.current.progress * (WORLD_LENGTH - 140);
       const cx = riverCenterX(boatWy, viewW);
       const hw = riverHalfWidth(boatWy);
-      // Step onto the left bank near Headwaters (where Deck boardwalk sits), or nearest stop bank
       let bankSide: "left" | "right" = "left";
       for (const stop of RIVER_STOPS) {
         if (Math.abs(stop.t - stateRef.current.progress) < 0.08) {
@@ -137,14 +154,12 @@ export default function RiverCanvas({
     }
   }, [onFoot]);
 
-  // Sync external progress jump
   useEffect(() => {
     if (Math.abs(stateRef.current.progress - progress) > 0.025) {
       stateRef.current.progress = progress;
     }
   }, [progress]);
 
-  // Track WASD / Arrow keys when walking on foot
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       keysRef.current.add(e.key.toLowerCase());
@@ -336,7 +351,7 @@ export default function RiverCanvas({
       const targetAngle = Math.atan2(aheadWx - boatWx, 10) * -0.55;
       s.boatAngle += (targetAngle - s.boatAngle) * 6 * dt;
 
-      // --- 1b. On-foot walking physics (WASD / Arrows / Click-to-walk) ---
+      // --- 1b. On-foot walking physics (bridges allow crossing river!) ---
       if (s.onFoot) {
         let moveX = 0;
         let moveY = 0;
@@ -374,13 +389,13 @@ export default function RiverCanvas({
           s.stepPhase += dt;
         }
 
-        // Clamp walker to screen bounds and out of deep water (allow standing on docks)
         s.walkerWy = Math.max(24, Math.min(WORLD_LENGTH - 24, s.walkerWy));
         s.walkerWx = Math.max(12, Math.min(viewW - 12, s.walkerWx));
 
+        // Prevent walking into water unless standing on a bridge
         const rCx = riverCenterX(s.walkerWy, viewW);
         const rHw = riverHalfWidth(s.walkerWy);
-        if (Math.abs(s.walkerWx - rCx) < rHw - 1) {
+        if (!isOnBridge(s.walkerWy) && Math.abs(s.walkerWx - rCx) < rHw - 1) {
           if (s.walkerWx <= rCx) {
             s.walkerWx = rCx - rHw - 1;
           } else {
@@ -388,7 +403,26 @@ export default function RiverCanvas({
           }
         }
 
-        // Check if walker stepped onto the Wooden Deck Porch at Headwaters!
+        // Trigger stop card when walker steps near any little board/dock!
+        let nearStop: RiverStop | null = null;
+        for (const stop of RIVER_STOPS) {
+          const stopWy = 60 + stop.t * (WORLD_LENGTH - 140);
+          const cx = riverCenterX(stopWy, viewW);
+          const hw = riverHalfWidth(stopWy);
+          const boardX = stop.bank === "left" ? cx - hw - 14 : cx + hw + 14;
+          if (Math.hypot(s.walkerWx - boardX, s.walkerWy - stopWy) < 28) {
+            nearStop = stop;
+            break;
+          }
+        }
+        if (nearStop && nearStop.id !== s.lastNearStopId) {
+          s.lastNearStopId = nearStop.id;
+          onWalkerStopNear(nearStop);
+        } else if (!nearStop) {
+          s.lastNearStopId = null;
+        }
+
+        // Trigger /deck when stepping onto Deck porch
         const deckBankX = riverCenterX(deckWy, viewW) - riverHalfWidth(deckWy);
         if (
           !s.enteredDeck &&
@@ -458,7 +492,6 @@ export default function RiverCanvas({
         }
       }
 
-      // Winding river scanlines
       for (let sy = 0; sy < viewH; sy++) {
         const wy = camY + sy;
         const cx = Math.round(riverCenterX(wy, viewW));
@@ -524,7 +557,6 @@ export default function RiverCanvas({
         ctx.restore();
       }
 
-      // Floating props
       for (const prop of propsRef.current) {
         const sy = prop.wy - camY;
         if (sy < -10 || sy > viewH + 10) continue;
@@ -536,7 +568,7 @@ export default function RiverCanvas({
         }
       }
 
-      // Scenery (skip trees directly overlapping the Headwaters Deck boardwalk)
+      // Scenery (skip trees directly overlapping the Headwaters Deck boardwalk or bridges)
       const deckBankX = riverCenterX(deckWy, viewW) - riverHalfWidth(deckWy);
       for (const item of sceneryRef.current) {
         const sy = item.wy - camY;
@@ -561,20 +593,7 @@ export default function RiverCanvas({
         }
       }
 
-      // Stone arch bridge
-      const bridgeWy = 60 + 0.52 * (WORLD_LENGTH - 140);
-      const bridgeSy = bridgeWy - camY;
-      if (bridgeSy > -20 && bridgeSy < viewH + 20) {
-        drawStoneBridge(
-          ctx,
-          riverCenterX(bridgeWy, viewW),
-          bridgeSy,
-          riverHalfWidth(bridgeWy),
-          pal
-        );
-      }
-
-      // Deck Boardwalk at Stop 1 (Headwaters)
+      // Deck Boardwalk at Stop 1
       const deckSy = deckWy - camY;
       if (deckSy > -50 && deckSy < viewH + 50) {
         drawDeckBoardwalk(ctx, deckBankX, deckSy, s.isDark, s.time, pal);
@@ -605,16 +624,29 @@ export default function RiverCanvas({
         ctx.fillText(String(stop.index), badgeX + 4.5, badgeY + 4);
       }
 
-      // Wooden canal boat (passenger only shown inside when not on foot)
+      // Canal boat floats beneath bridges
       const boatSy = boatWy - camY + s.bobOffset;
       drawWoodenBoat(ctx, boatWx, boatSy, s.boatAngle, pal, s.isDark, !s.onFoot);
 
-      // Walkable character when out of the boat
+      // Walkable bridges spanning left <-> right banks
+      for (const b of BRIDGES) {
+        const bWy = 60 + b.t * (WORLD_LENGTH - 140);
+        const bSy = bWy - camY;
+        if (bSy < -24 || bSy > viewH + 24) continue;
+        const bCx = riverCenterX(bWy, viewW);
+        const bHw = riverHalfWidth(bWy);
+        if (b.kind === "stone") {
+          drawStoneBridge(ctx, bCx, bSy, bHw, pal);
+        } else {
+          drawWoodenBridge(ctx, bCx, bSy, bHw, pal);
+        }
+      }
+
+      // Walkable character drawn on top of ground, docks, and bridges
       if (s.onFoot) {
         drawPixelWalker(ctx, s.walkerWx, s.walkerWy - camY, s.stepPhase, s.isWalking, pal);
       }
 
-      // Nighttime fireflies
       if (s.isDark && !reducedMotion) {
         for (let f = 0; f < 10; f++) {
           const fx =
@@ -635,7 +667,7 @@ export default function RiverCanvas({
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
-  }, [onProgressChange, onEnterDeck]);
+  }, [onProgressChange, onEnterDeck, onWalkerStopNear]);
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -653,7 +685,6 @@ export default function RiverCanvas({
     );
     const wy = camY + sy;
 
-    // Clicking the wooden Deck platform at Headwaters jumps straight to /deck
     const deckWy = 60 + RIVER_STOPS[0].t * (WORLD_LENGTH - 140);
     const deckBankX = riverCenterX(deckWy, canvas.width) - riverHalfWidth(deckWy);
     if (
@@ -665,7 +696,6 @@ export default function RiverCanvas({
       return;
     }
 
-    // If on foot, clicking the boat boards it; clicking bank walks there!
     if (s.onFoot) {
       const boatWx = riverCenterX(boatWy, canvas.width);
       if (Math.hypot(sx - boatWx, wy - boatWy) < 22) {
@@ -674,7 +704,7 @@ export default function RiverCanvas({
       }
       const rCx = riverCenterX(wy, canvas.width);
       const rHw = riverHalfWidth(wy);
-      if (Math.abs(sx - rCx) < rHw) {
+      if (!isOnBridge(wy) && Math.abs(sx - rCx) < rHw) {
         spawnRipple(sx, wy);
       } else {
         s.walkTarget = { wx: sx, wy };
@@ -682,7 +712,6 @@ export default function RiverCanvas({
       return;
     }
 
-    // Clicking a dock selects that stop
     for (const stop of RIVER_STOPS) {
       const stopWy = 60 + stop.t * (WORLD_LENGTH - 140);
       const cx = riverCenterX(stopWy, canvas.width);

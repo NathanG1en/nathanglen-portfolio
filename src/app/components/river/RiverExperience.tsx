@@ -54,6 +54,11 @@ export default function RiverExperience() {
     router.push("/deck");
   }, [router]);
 
+  const handleWalkerStopNear = useCallback((stop: RiverStop) => {
+    setSelectedStopId(stop.id);
+    setDrawerOpen(true);
+  }, []);
+
   const navigateToStop = (stop: RiverStop) => {
     setOnFoot(false);
     setIsFloating(false);
@@ -138,6 +143,7 @@ export default function RiverExperience() {
         activeStopId={activeStop.id}
         onProgressChange={handleProgressUpdate}
         onStopSelect={navigateToStop}
+        onWalkerStopNear={handleWalkerStopNear}
         onExitBoat={() => {
           setIsFloating(false);
           setOnFoot(true);
@@ -255,7 +261,7 @@ export default function RiverExperience() {
             {activeStop.body}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2 border-t-2 border-desk-border/50 pt-3">
+          <div className="mt-4 flex flex-wrap gap-2 border-t-2 border-desk-border pt-3">
             <Link
               href="/deck"
               className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-accent px-3 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"

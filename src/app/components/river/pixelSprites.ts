@@ -305,24 +305,59 @@ export function drawStoneBridge(
   halfWidth: number,
   pal: RiverPalette
 ) {
-  const left = Math.round(centerX - halfWidth - 10);
-  const width = Math.round((halfWidth + 10) * 2);
+  const left = Math.round(centerX - halfWidth - 12);
+  const width = Math.round((halfWidth + 12) * 2);
 
   ctx.save();
   ctx.globalAlpha = 0.35;
-  pxRect(ctx, left + 4, y + 6, width - 8, 8, pal.waterDeep);
+  pxRect(ctx, left + 4, y + 7, width - 8, 8, pal.waterDeep);
   ctx.restore();
 
-  pxRect(ctx, left, y - 6, width, 11, pal.stoneDark);
-  pxRect(ctx, left, y - 5, width, 7, pal.stoneLight);
-  pxRect(ctx, Math.round(centerX - 14), y, 28, 6, pal.waterMid);
-  pxRect(ctx, Math.round(centerX - 10), y - 2, 20, 4, pal.waterDeep);
+  // Wide walkable stone bridge deck
+  pxRect(ctx, left, y - 7, width, 14, pal.stoneDark);
+  pxRect(ctx, left, y - 6, width, 10, pal.stoneLight);
+  // Subtle arch shadow underneath
+  pxRect(ctx, Math.round(centerX - 14), y + 4, 28, 3, pal.waterDeep);
 
+  // Parapet stone bricks along top/bottom rails
   for (let bx = left + 2; bx < left + width - 4; bx += 7) {
-    pxRect(ctx, bx, y - 7, 5, 2, pal.stoneLight);
+    pxRect(ctx, bx, y - 8, 5, 2, pal.stoneLight);
+    pxRect(ctx, bx, y + 6, 5, 2, pal.stoneDark);
   }
 
-  pxCircle(ctx, left + 12, y - 3, 4, pal.treeCanopy2);
-  pxCircle(ctx, left + 17, y - 1, 3, pal.treeCanopy3);
-  pxCircle(ctx, left + width - 14, y - 3, 4, pal.treeCanopy2);
+  pxCircle(ctx, left + 12, y - 4, 4, pal.treeCanopy2);
+  pxCircle(ctx, left + 17, y - 2, 3, pal.treeCanopy3);
+  pxCircle(ctx, left + width - 14, y - 4, 4, pal.treeCanopy2);
+}
+
+/**
+ * Draws a walkable wooden plank footbridge across the river.
+ */
+export function drawWoodenBridge(
+  ctx: CanvasRenderingContext2D,
+  centerX: number,
+  y: number,
+  halfWidth: number,
+  pal: RiverPalette
+) {
+  const left = Math.round(centerX - halfWidth - 10);
+  const width = Math.round((halfWidth + 10) * 2);
+
+  // Water shadow beneath planks
+  ctx.save();
+  ctx.globalAlpha = 0.35;
+  pxRect(ctx, left + 4, y + 6, width - 8, 7, pal.waterDeep);
+  ctx.restore();
+
+  // Support beams
+  pxRect(ctx, left, y - 6, width, 12, pal.woodDark);
+  // Cross planks
+  for (let px = left + 2; px < left + width - 3; px += 5) {
+    pxRect(ctx, px, y - 5, 3, 10, pal.woodLight);
+  }
+  // Railing posts on ends and center
+  pxRect(ctx, left + 1, y - 8, 2, 3, pal.woodDark);
+  pxRect(ctx, left + width - 3, y - 8, 2, 3, pal.woodDark);
+  pxRect(ctx, left + 1, y + 5, 2, 3, pal.woodDark);
+  pxRect(ctx, left + width - 3, y + 5, 2, 3, pal.woodDark);
 }

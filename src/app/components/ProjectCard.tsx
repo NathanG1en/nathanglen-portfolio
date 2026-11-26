@@ -39,11 +39,11 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         {project.description}
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-1.5 border-t-2 border-desk-border/50 pt-3">
+      <div className="mt-4 flex flex-wrap gap-1.5 border-t-2 border-desk-border pt-3">
         {project.tech.slice(0, 3).map((item) => (
           <span
             key={item}
-            className="rounded-[3px] border border-desk-border/70 bg-desk-muted px-2 py-0.5 font-mono text-[11px] text-desk-ink-muted"
+            className="rounded-[3px] border border-desk-border bg-desk-muted px-2 py-0.5 font-mono text-[11px] text-desk-ink-muted"
           >
             {item}
           </span>

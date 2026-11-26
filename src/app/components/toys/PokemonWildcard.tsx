@@ -102,7 +102,7 @@ export default function PokemonWildcard() {
 
         <div className="flex h-24 w-24 items-center justify-center">
           {loading || !data?.sprite ? (
-            <div className="h-10 w-10 animate-pulse rounded-[4px] bg-desk-border/40" />
+            <div className="h-10 w-10 animate-pulse rounded-[4px] bg-desk-border opacity-40" />
           ) : (
             <Image
               src={data.sprite}

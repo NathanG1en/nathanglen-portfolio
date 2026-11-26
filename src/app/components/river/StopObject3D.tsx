@@ -562,7 +562,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
           <button
             type="button"
             onClick={toggleRiff}
-            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90"
+            className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3 py-1 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
           >
             {isPlayingRiff ? (
               <>
@@ -581,11 +581,11 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
 
       {kind === "ball" && (
         <div className="mt-2.5 flex items-center justify-between gap-2">
-          <div className="flex rounded-full border border-desk-border bg-desk-muted p-0.5 text-xs">
+          <div className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-xs">
             <button
               type="button"
               onClick={() => setSportBall("pickleball")}
-              className={`rounded-full px-2.5 py-0.5 font-medium transition-colors ${
+              className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
                 sportBall === "pickleball"
                   ? "bg-desk-surface text-desk-ink shadow-sm"
                   : "text-desk-ink-muted"
@@ -596,7 +596,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
             <button
               type="button"
               onClick={() => setSportBall("basketball")}
-              className={`rounded-full px-2.5 py-0.5 font-medium transition-colors ${
+              className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
                 sportBall === "basketball"
                   ? "bg-desk-surface text-desk-ink shadow-sm"
                   : "text-desk-ink-muted"
@@ -612,7 +612,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
               bounceRef.current.vy = 5.4;
               bounceRef.current.squash = 1.18;
             }}
-            className="rounded-full border border-desk-border bg-desk-surface px-3 py-1 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong"
+            className="wood-button rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong"
           >
             Bounce
           </button>

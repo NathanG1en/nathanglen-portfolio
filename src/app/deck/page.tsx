@@ -80,10 +80,10 @@ export default function DeckPage() {
       {/* Timber Cabin Landing Board */}
       <section className="mx-auto max-w-6xl px-5 pt-8 pb-8 sm:px-8 sm:pt-12">
         <div className="wood-panel relative rounded-[6px] border-2 border-desk-border bg-desk-surface p-6 shadow-card sm:p-8">
-          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 h-1.5 w-1.5 bg-desk-border/55" />
-          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 h-1.5 w-1.5 bg-desk-border/55" />
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 h-1.5 w-1.5 bg-desk-border/55" />
-          <span aria-hidden="true" className="pointer-events-none absolute right-2.5 bottom-2.5 h-1.5 w-1.5 bg-desk-border/55" />
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 h-1.5 w-1.5 bg-desk-border opacity-55" />
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 h-1.5 w-1.5 bg-desk-border opacity-55" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 h-1.5 w-1.5 bg-desk-border opacity-55" />
+          <span aria-hidden="true" className="pointer-events-none absolute right-2.5 bottom-2.5 h-1.5 w-1.5 bg-desk-border opacity-55" />
 
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-5">
@@ -234,10 +234,10 @@ export default function DeckPage() {
       <section id="contact" className="mx-auto mt-14 max-w-6xl px-5 sm:px-8">
         <div className="grid gap-6 md:grid-cols-12 md:items-start">
           <div className="wood-panel relative rounded-[6px] border-2 border-desk-border bg-desk-surface p-6 shadow-card md:col-span-5">
-            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 h-1.5 w-1.5 bg-desk-border/55" />
-            <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 h-1.5 w-1.5 bg-desk-border/55" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-1.5 w-1.5 bg-desk-border/55" />
-            <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 h-1.5 w-1.5 bg-desk-border/55" />
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 h-1.5 w-1.5 bg-desk-border opacity-55" />
 
             <h2 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
               Say hello
