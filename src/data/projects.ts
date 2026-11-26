@@ -57,7 +57,7 @@ export const PROJECTS: ProjectItem[] = [
       "Matched songs from the Spotify API to a user's heart rate using regression modeling in Python.",
     tech: ["Python", "Spotify API", "Regression"],
     link: "https://github.com/NathanG1en/apple_health",
-    image: "/images/Health.png",
+    image: "/images/health_buddy.png",
   },
   {
     id: "bioinformatics-project",
