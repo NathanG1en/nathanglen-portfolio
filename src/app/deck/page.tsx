@@ -38,8 +38,6 @@ const BASE_DECK: DeckEntry[] = [
   { id: "proj-alp", category: "work", kind: "project", project: PROJECTS[6] },
   { id: "proj-snacks", category: "work", kind: "project", project: PROJECTS[7] },
   { id: "proj-sentiment", category: "work", kind: "project", project: PROJECTS[8] },
-  { id: "proj-pagerank", category: "work", kind: "project", project: PROJECTS[9] },
-  { id: "proj-avl", category: "work", kind: "project", project: PROJECTS[10] },
 ];
 
 const FILTERS: { id: DeckFilter; label: string }[] = [

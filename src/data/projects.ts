@@ -94,20 +94,4 @@ export const PROJECTS: ProjectItem[] = [
     pdf: "/RestaurantReviews.pdf",
     image: "/images/text_sentiment.png",
   },
-  {
-    id: "pagerank",
-    title: "PageRank Implementation",
-    description:
-      "Implemented Google's original PageRank algorithm in C++ from mathematical notation to explore graph theory.",
-    tech: ["C++", "Graph Theory", "PageRank"],
-    image: "/images/page_rank.png",
-  },
-  {
-    id: "avl-tree",
-    title: "AVL Tree Student Records",
-    description:
-      "C++ tool using regex validation to store and query student records in a self-balancing AVL Tree.",
-    tech: ["C++", "Regex", "Data Structures"],
-    image: "/images/avl_tree.png",
-  },
 ];
