@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { RefreshCw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, Volume2 } from "lucide-react";
 import FieldCard from "../FieldCard";
 
 const TEAM = [
@@ -14,15 +14,33 @@ const TEAM = [
   "greninja",
 ];
 
+interface PokemonStat {
+  label: string;
+  value: number;
+}
+
 interface PokemonSummary {
   id: number;
   name: string;
   sprite: string;
+  shinySprite: string;
   types: string[];
+  heightM: string;
+  weightKg: string;
+  stats: PokemonStat[];
+  cryUrl?: string;
 }
+
+const STAT_LABELS: Record<string, string> = {
+  hp: "HP",
+  attack: "ATK",
+  defense: "DEF",
+  speed: "SPD",
+};
 
 export default function PokemonWildcard() {
   const [slot, setSlot] = useState(0);
+  const [shiny, setShiny] = useState(false);
   const [data, setData] = useState<PokemonSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -36,13 +54,25 @@ export default function PokemonWildcard() {
       .then((res) => res.json())
       .then((raw) => {
         if (cancelled) return;
+        const stats: PokemonStat[] = (raw.stats ?? [])
+          .filter((s: { stat: { name: string } }) => STAT_LABELS[s.stat.name])
+          .map((s: { base_stat: number; stat: { name: string } }) => ({
+            label: STAT_LABELS[s.stat.name],
+            value: s.base_stat,
+          }));
+
         setData({
           id: raw.id,
           name: raw.name,
           sprite: raw.sprites?.front_default ?? "",
+          shinySprite: raw.sprites?.front_shiny ?? raw.sprites?.front_default ?? "",
           types: (raw.types ?? []).map(
             (t: { type: { name: string } }) => t.type.name
           ),
+          heightM: ((raw.height ?? 10) / 10).toFixed(1),
+          weightKg: ((raw.weight ?? 100) / 10).toFixed(1),
+          stats,
+          cryUrl: raw.cries?.latest,
         });
         setLoading(false);
       })
@@ -55,64 +85,193 @@ export default function PokemonWildcard() {
     };
   }, [name]);
 
+  const cyclePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSlot((s) => (s - 1 + TEAM.length) % TEAM.length);
+  };
+
   const cycleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
     setSlot((s) => (s + 1) % TEAM.length);
   };
 
+  const playCry = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!data?.cryUrl) return;
+    try {
+      const audio = new Audio(data.cryUrl);
+      audio.volume = 0.25;
+      audio.play().catch(() => {});
+    } catch {
+      // Ignore audio errors
+    }
+  };
+
+  const activeSprite = shiny ? data?.shinySprite : data?.sprite;
+
   return (
     <FieldCard>
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h3 className="font-pixel text-xl font-bold tracking-tight text-desk-ink capitalize">
-            {data?.name ?? name}
-          </h3>
-          <p className="mt-1 text-sm text-desk-ink-muted">
-            Team slot {slot + 1} of {TEAM.length}.
-          </p>
+      {/* Pokédex Crimson-Clay Handheld Body */}
+      <div className="flex flex-1 flex-col rounded-[6px] border-2 border-desk-border bg-[#be4d3c] p-3 text-[#fbf6ea] shadow-inner dark:bg-[#8a3327]">
+        {/* Top Lens & LED Strip */}
+        <div className="flex items-center justify-between gap-2 pb-2.5">
+          <div className="flex items-center gap-2">
+            {/* Blue Scanner Lens */}
+            <div className="relative h-7 w-7 rounded-[4px] border-2 border-[#2b1810] bg-[#5bc0de] shadow-inner">
+              <span className="absolute top-1 left-1 h-1.5 w-1.5 bg-[#e6f9ff]" />
+            </div>
+            {/* 3 Tiny Status LEDs */}
+            <div className="flex items-center gap-1">
+              <span className="h-2 w-2 rounded-[1px] border border-[#2b1810] bg-[#ff6b5b]" />
+              <span className="h-2 w-2 rounded-[1px] border border-[#2b1810] bg-[#ffd966]" />
+              <span className="h-2 w-2 rounded-[1px] border border-[#2b1810] bg-[#6fcf97]" />
+            </div>
+          </div>
+
+          <span className="font-pixel text-xs font-bold tracking-wide text-[#fbeee0]">
+            Pokédex
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={cycleNext}
-          aria-label="Next companion"
-          className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-desk-muted px-2.5 py-1 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
-        >
-          <RefreshCw className="h-3 w-3" />
-          Cycle
-        </button>
-      </div>
+        {/* Backlit Pixel LCD Screen */}
+        <div className="flex flex-1 flex-col justify-between rounded-[4px] border-2 border-[#3b2518] bg-[#d4e0be] p-3 text-[#1d2b1d] shadow-[inset_0_2px_0_rgba(30,45,28,0.18)] dark:bg-[#1b2b20] dark:text-[#dcebd6]">
+          {/* Screen Top Row: ID + Name + Types */}
+          <div className="flex items-start justify-between gap-2 border-b border-current/20 pb-2">
+            <div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-mono text-[11px] opacity-75">
+                  {data ? `#${String(data.id).padStart(3, "0")}` : "..."}
+                </span>
+                <h3 className="font-pixel text-base font-bold capitalize leading-none">
+                  {data?.name ?? name}
+                </h3>
+              </div>
+              {data && (
+                <p className="mt-1 font-mono text-[10px] opacity-75">
+                  {data.heightM}m · {data.weightKg}kg
+                </p>
+              )}
+            </div>
 
-      <div className="mt-4 flex flex-1 items-center justify-between rounded-[4px] border-2 border-desk-border bg-forest-soft/75 px-4 py-3">
-        <div className="flex flex-col gap-1.5">
-          <span className="font-mono text-xs text-desk-ink-muted">
-            {data ? `#${String(data.id).padStart(3, "0")}` : "..."}
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {(data?.types ?? []).map((type) => (
-              <span
-                key={type}
-                className="rounded-[3px] border border-desk-border bg-desk-surface px-2 py-0.5 font-pixel text-[11px] font-medium capitalize text-desk-ink"
-              >
-                {type}
-              </span>
-            ))}
+            <div className="flex flex-wrap justify-end gap-1">
+              {(data?.types ?? []).map((type) => (
+                <span
+                  key={type}
+                  className="rounded-[2px] border border-current/30 bg-black/5 px-1.5 py-0.5 font-pixel text-[10px] font-semibold capitalize dark:bg-white/10"
+                >
+                  {type}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Screen Middle: Pixel Sprite + Base Stats */}
+          <div className="my-2 grid grid-cols-12 items-center gap-2">
+            <div className="col-span-5 flex flex-col items-center justify-center rounded-[3px] border border-current/15 bg-black/5 py-1.5 dark:bg-black/20">
+              {loading || !activeSprite ? (
+                <div className="h-16 w-16 animate-pulse rounded-[3px] bg-current/15" />
+              ) : (
+                <Image
+                  src={activeSprite}
+                  alt={data?.name ?? name}
+                  width={76}
+                  height={76}
+                  style={{
+                    imageRendering: "pixelated",
+                    width: "76px",
+                    height: "76px",
+                  }}
+                  className="transition-transform duration-200 group-hover:scale-105"
+                />
+              )}
+            </div>
+
+            <div className="col-span-7 space-y-1.5">
+              {(data?.stats ?? []).map((stat) => (
+                <div key={stat.label} className="flex items-center gap-1.5 font-mono text-[10px]">
+                  <span className="w-7 font-bold opacity-80">{stat.label}</span>
+                  <div className="h-2 flex-1 overflow-hidden rounded-[2px] border border-current/25 bg-black/10 dark:bg-black/30">
+                    <div
+                      className="h-full bg-[#2f6b47] dark:bg-[#74c28e]"
+                      style={{ width: `${Math.min(100, Math.round((stat.value / 140) * 100))}%` }}
+                    />
+                  </div>
+                  <span className="w-6 text-right opacity-80">{stat.value}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="flex h-24 w-24 items-center justify-center">
-          {loading || !data?.sprite ? (
-            <div className="h-10 w-10 animate-pulse rounded-[4px] bg-desk-border opacity-40" />
-          ) : (
-            <Image
-              src={data.sprite}
-              alt={data.name}
-              width={88}
-              height={88}
-              style={{ imageRendering: "pixelated", width: "88px", height: "88px" }}
-              className="transition-transform duration-300 group-hover:scale-110"
-            />
-          )}
+        {/* Bottom Hardware Controls: Slot Dots, Shiny/Cry, Prev/Next */}
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1" role="group" aria-label="Team slots">
+            {TEAM.map((member, idx) => (
+              <button
+                key={member}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSlot(idx);
+                }}
+                aria-label={`Select slot ${idx + 1}: ${member}`}
+                className={`h-2.5 w-2.5 rounded-[2px] border border-[#2b1810] transition-colors ${
+                  slot === idx
+                    ? "bg-[#ffd966]"
+                    : "bg-[#6b261d] hover:bg-[#9c3b2e]"
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShiny((v) => !v);
+              }}
+              aria-label="Toggle shiny sprite"
+              aria-pressed={shiny}
+              title="Shiny"
+              className={`flex h-7 w-7 items-center justify-center rounded-[3px] border-2 border-[#3b1c14] transition-colors ${
+                shiny
+                  ? "bg-[#ffd966] text-[#24180f]"
+                  : "bg-[#4a261c] text-[#fbeee0] hover:bg-[#5e3125]"
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={playCry}
+              disabled={!data?.cryUrl}
+              aria-label="Play Pokemon cry"
+              title="Play cry"
+              className="flex h-7 w-7 items-center justify-center rounded-[3px] border-2 border-[#3b1c14] bg-[#4a261c] text-[#fbeee0] transition-colors hover:bg-[#5e3125] disabled:opacity-40"
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={cyclePrev}
+              aria-label="Previous companion"
+              className="flex h-7 w-7 items-center justify-center rounded-[3px] border-2 border-[#3b1c14] bg-[#2f2b28] text-[#fbeee0] transition-colors hover:bg-[#423d39]"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={cycleNext}
+              aria-label="Next companion"
+              className="flex h-7 w-7 items-center justify-center rounded-[3px] border-2 border-[#3b1c14] bg-[#2f2b28] text-[#fbeee0] transition-colors hover:bg-[#423d39]"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
     </FieldCard>
