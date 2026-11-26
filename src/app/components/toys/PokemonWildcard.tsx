@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Sparkles, Volume2 } from "lucide-react";
-import FieldCard from "../FieldCard";
 
 const TEAM = [
   "umbreon",
@@ -39,6 +38,9 @@ const STAT_LABELS: Record<string, string> = {
 };
 
 export default function PokemonWildcard() {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+
   const [slot, setSlot] = useState(0);
   const [shiny, setShiny] = useState(false);
   const [data, setData] = useState<PokemonSummary | null>(null);
@@ -85,6 +87,29 @@ export default function PokemonWildcard() {
     };
   }, [name]);
 
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = cardRef.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+
+    setTilt({
+      rx: (0.5 - py) * 3.5,
+      ry: (px - 0.5) * 3.5,
+      gx: px * 100,
+      gy: py * 100,
+      active: true,
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  };
+
   const cyclePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
     setSlot((s) => (s - 1 + TEAM.length) % TEAM.length);
@@ -110,17 +135,36 @@ export default function PokemonWildcard() {
   const activeSprite = shiny ? data?.shinySprite : data?.sprite;
 
   return (
-    <FieldCard>
-      {/* Pokédex Crimson-Clay Handheld Body */}
-      <div className="flex flex-1 flex-col rounded-[6px] border-2 border-desk-border bg-[#be4d3c] p-3 text-[#fbf6ea] shadow-inner dark:bg-[#8a3327]">
+    <div
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{
+        transform: tilt.active
+          ? `perspective(900px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateY(-2px)`
+          : "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)",
+        transition: tilt.active
+          ? "transform 120ms ease-out, box-shadow 200ms ease"
+          : "transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease",
+      }}
+      className="wood-panel group relative flex flex-col overflow-hidden rounded-[6px] border-2 border-[#4e2017] bg-[#be4d3c] p-4 text-[#fbf6ea] shadow-card hover:shadow-card-hover dark:border-[#3d1710] dark:bg-[#8a3327]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: tilt.active ? 1 : 0,
+          background: `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,244,214,0.14), transparent 62%)`,
+        }}
+      />
+
+      <div className="relative z-10 flex flex-1 flex-col">
         {/* Top Lens & LED Strip */}
-        <div className="flex items-center justify-between gap-2 pb-2.5">
+        <div className="flex items-center justify-between gap-2 pb-3">
           <div className="flex items-center gap-2">
-            {/* Blue Scanner Lens */}
             <div className="relative h-7 w-7 rounded-[4px] border-2 border-[#2b1810] bg-[#5bc0de] shadow-inner">
               <span className="absolute top-1 left-1 h-1.5 w-1.5 bg-[#e6f9ff]" />
             </div>
-            {/* 3 Tiny Status LEDs */}
             <div className="flex items-center gap-1">
               <span className="h-2 w-2 rounded-[1px] border border-[#2b1810] bg-[#ff6b5b]" />
               <span className="h-2 w-2 rounded-[1px] border border-[#2b1810] bg-[#ffd966]" />
@@ -134,8 +178,7 @@ export default function PokemonWildcard() {
         </div>
 
         {/* Backlit Pixel LCD Screen */}
-        <div className="flex flex-1 flex-col justify-between rounded-[4px] border-2 border-[#3b2518] bg-[#d4e0be] p-3 text-[#1d2b1d] shadow-[inset_0_2px_0_rgba(30,45,28,0.18)] dark:bg-[#1b2b20] dark:text-[#dcebd6]">
-          {/* Screen Top Row: ID + Name + Types */}
+        <div className="flex flex-1 flex-col justify-between gap-3 rounded-[4px] border-2 border-[#3b2518] bg-[#d4e0be] p-3 text-[#1d2b1d] shadow-[inset_0_2px_0_rgba(30,45,28,0.18)] dark:bg-[#1b2b20] dark:text-[#dcebd6]">
           <div className="flex items-start justify-between gap-2 border-b border-current/20 pb-2">
             <div>
               <div className="flex items-baseline gap-1.5">
@@ -165,9 +208,8 @@ export default function PokemonWildcard() {
             </div>
           </div>
 
-          {/* Screen Middle: Pixel Sprite + Base Stats */}
-          <div className="my-2 grid grid-cols-12 items-center gap-2">
-            <div className="col-span-5 flex flex-col items-center justify-center rounded-[3px] border border-current/15 bg-black/5 py-1.5 dark:bg-black/20">
+          <div className="my-auto grid grid-cols-12 items-center gap-2.5">
+            <div className="col-span-5 flex flex-col items-center justify-center rounded-[3px] border border-current/15 bg-black/5 py-2 dark:bg-black/20">
               {loading || !activeSprite ? (
                 <div className="h-16 w-16 animate-pulse rounded-[3px] bg-current/15" />
               ) : (
@@ -203,8 +245,8 @@ export default function PokemonWildcard() {
           </div>
         </div>
 
-        {/* Bottom Hardware Controls: Slot Dots, Shiny/Cry, Prev/Next */}
-        <div className="mt-2.5 flex items-center justify-between gap-2">
+        {/* Bottom Hardware Controls */}
+        <div className="mt-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1" role="group" aria-label="Team slots">
             {TEAM.map((member, idx) => (
               <button
@@ -274,6 +316,6 @@ export default function PokemonWildcard() {
           </div>
         </div>
       </div>
-    </FieldCard>
+    </div>
   );
 }
