@@ -4,6 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Play, Square } from "lucide-react";
 import type { StopObjectKind } from "@/data/riverStops";
+import {
+  PIANO_VOICES,
+  THOUSAND_MILES_RIFF,
+  pianoEngine,
+  type PianoVoice,
+} from "@/lib/pianoAudio";
 
 interface StopObject3DProps {
   kind: StopObjectKind;
@@ -24,23 +30,6 @@ const PIANO_NOTES: { label: string; freq: number; isSharp?: boolean; xPos: numbe
   { label: "A4", freq: 440.0, xPos: 0.96 },
   { label: "A#4", freq: 466.16, isSharp: true, xPos: 1.15 },
   { label: "B4", freq: 493.88, xPos: 1.35 },
-];
-
-const THOUSAND_MILES_RIFF = [
-  "B4",
-  "F#4",
-  "B3",
-  "B4",
-  "F#4",
-  "B3",
-  "A#4",
-  "F#4",
-  "B3",
-  "A#4",
-  "F#4",
-  "D#4",
-  "E4",
-  "F#4",
 ];
 
 function makePixelTexture(
@@ -67,8 +56,10 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
   const [webglFailed, setWebglFailed] = useState(false);
   const [sportBall, setSportBall] = useState<"pickleball" | "basketball">("pickleball");
   const [isPlayingRiff, setIsPlayingRiff] = useState(false);
+  const [pianoVoice, setPianoVoice] = useState<PianoVoice>("piano");
+  const pianoVoiceRef = useRef<PianoVoice>("piano");
+  pianoVoiceRef.current = pianoVoice;
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
   const keyPressRef = useRef<Record<string, number>>({});
   const bounceRef = useRef({ y: 0, vy: 0, squash: 1 });
   const pulseRef = useRef(0);
@@ -77,31 +68,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
 
   const playPianoFreq = (label: string, freq: number) => {
     keyPressRef.current[label] = 1;
-    if (typeof window === "undefined") return;
-
-    if (!audioCtxRef.current) {
-      const Ctx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (Ctx) audioCtxRef.current = new Ctx();
-    }
-    const ctx = audioCtxRef.current;
-    if (!ctx) return;
-    if (ctx.state === "suspended") ctx.resume().catch(() => {});
-
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.16, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.45);
+    pianoEngine.play(freq, pianoVoiceRef.current, 1.15);
   };
 
   const toggleRiff = () => {
@@ -113,17 +80,19 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
     }
 
     setIsPlayingRiff(true);
-    THOUSAND_MILES_RIFF.forEach((noteLabel, idx) => {
+    let elapsed = 0;
+    THOUSAND_MILES_RIFF.forEach((step) => {
       const id = window.setTimeout(() => {
-        const found = PIANO_NOTES.find((n) => n.label === noteLabel);
+        const found = PIANO_NOTES.find((n) => n.label === step.note);
         if (found) playPianoFreq(found.label, found.freq);
-      }, idx * 205);
+      }, elapsed);
       riffTimersRef.current.push(id);
+      elapsed += step.durationMs;
     });
 
     const endId = window.setTimeout(() => {
       setIsPlayingRiff(false);
-    }, THOUSAND_MILES_RIFF.length * 205 + 180);
+    }, elapsed + 180);
     riffTimersRef.current.push(endId);
   };
 
@@ -555,10 +524,27 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
 
       {/* Extra interactive controls for Piano & Court balls */}
       {kind === "piano" && (
-        <div className="mt-2.5 flex items-center justify-between gap-2">
-          <span className="text-xs text-desk-ink-muted">
-            Click 3D keys or play intro
-          </span>
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div
+            className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-[11px]"
+            role="group"
+            aria-label="Piano sound"
+          >
+            {PIANO_VOICES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setPianoVoice(item.id)}
+                className={`rounded-[2px] px-2 py-0.5 font-semibold transition-colors ${
+                  pianoVoice === item.id
+                    ? "bg-desk-surface text-desk-ink shadow-sm"
+                    : "text-desk-ink-muted hover:text-desk-ink"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={toggleRiff}

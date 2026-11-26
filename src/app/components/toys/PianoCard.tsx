@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Play, Square, Volume2 } from "lucide-react";
 import FieldCard from "../FieldCard";
+import {
+  PIANO_VOICES,
+  THOUSAND_MILES_RIFF,
+  pianoEngine,
+  type PianoVoice,
+} from "@/lib/pianoAudio";
 
 interface PianoKey {
   note: string;
@@ -37,45 +43,13 @@ const BLACK_KEYS: PianoKey[] = [
 
 const ALL_KEYS = [...WHITE_KEYS, ...BLACK_KEYS];
 
-const THOUSAND_MILES_RIFF: { note: string; durationMs: number }[] = [
-  { note: "B4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "B3", durationMs: 210 },
-  { note: "B4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "B3", durationMs: 210 },
-  { note: "A#4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "B3", durationMs: 210 },
-  { note: "A#4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "D#4", durationMs: 210 },
-  { note: "E4", durationMs: 210 },
-  { note: "F#4", durationMs: 420 },
-];
-
 export default function PianoCard() {
-  const audioCtxRef = useRef<AudioContext | null>(null);
   const timersRef = useRef<number[]>([]);
   const [activeNote, setActiveNote] = useState<string | null>(null);
   const [isPlayingRiff, setIsPlayingRiff] = useState(false);
+  const [voice, setVoice] = useState<PianoVoice>("piano");
 
-  const getAudioContext = () => {
-    if (typeof window === "undefined") return null;
-    if (!audioCtxRef.current) {
-      const Ctx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (Ctx) audioCtxRef.current = new Ctx();
-    }
-    if (audioCtxRef.current?.state === "suspended") {
-      audioCtxRef.current.resume().catch(() => {});
-    }
-    return audioCtxRef.current;
-  };
-
-  const playNote = (note: string, durationMs = 450) => {
+  const playNote = (note: string, durationMs = 450, chosenVoice = voice) => {
     const key = ALL_KEYS.find((k) => k.note === note);
     if (!key) return;
 
@@ -84,43 +58,7 @@ export default function PianoCard() {
       setActiveNote((curr) => (curr === note ? null : curr));
     }, Math.min(durationMs, 260));
 
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-
-    osc1.type = "triangle";
-    osc1.frequency.setValueAtTime(key.freq, now);
-
-    osc2.type = "sine";
-    osc2.frequency.setValueAtTime(key.freq * 2, now);
-
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1900, now);
-    filter.frequency.exponentialRampToValueAtTime(650, now + durationMs / 1000);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.18, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + durationMs / 1000 + 0.25);
-
-    const osc2Gain = ctx.createGain();
-    osc2Gain.gain.setValueAtTime(0.25, now);
-
-    osc1.connect(filter);
-    osc2.connect(osc2Gain);
-    osc2Gain.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc1.start(now);
-    osc2.start(now);
-    const stopAt = now + durationMs / 1000 + 0.3;
-    osc1.stop(stopAt);
-    osc2.stop(stopAt);
+    pianoEngine.play(key.freq, chosenVoice, durationMs / 1000 + 0.75);
   };
 
   const stopRiff = () => {
@@ -141,7 +79,7 @@ export default function PianoCard() {
 
     THOUSAND_MILES_RIFF.forEach((step) => {
       const id = window.setTimeout(() => {
-        playNote(step.note, step.durationMs + 160);
+        playNote(step.note, step.durationMs + 180, voice);
       }, elapsed);
       timersRef.current.push(id);
       elapsed += step.durationMs;
@@ -172,23 +110,46 @@ export default function PianoCard() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={playRiff}
-          className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
-        >
-          {isPlayingRiff ? (
-            <>
-              <Square className="h-3 w-3 fill-current" />
-              Stop
-            </>
-          ) : (
-            <>
-              <Play className="h-3 w-3 fill-current" />
-              Play riff
-            </>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-xs"
+            role="group"
+            aria-label="Piano sound"
+          >
+            {PIANO_VOICES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setVoice(item.id)}
+                className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
+                  voice === item.id
+                    ? "bg-desk-surface text-desk-ink shadow-sm"
+                    : "text-desk-ink-muted hover:text-desk-ink"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={playRiff}
+            className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
+          >
+            {isPlayingRiff ? (
+              <>
+                <Square className="h-3 w-3 fill-current" />
+                Stop
+              </>
+            ) : (
+              <>
+                <Play className="h-3 w-3 fill-current" />
+                Play riff
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mahogany wood piano casing */}
