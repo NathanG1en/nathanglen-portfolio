@@ -83,7 +83,7 @@ export const PROJECTS: ProjectItem[] = [
       "Streamlit web app generating USDA-compliant nutrition labels via the Edamam API.",
     tech: ["Streamlit", "Python", "API"],
     link: "https://github.com/NathanG1en/Food",
-    image: "/images/nutrition_compliance.png",
+    image: "/images/smart_snacks_pixel.png",
   },
   {
     id: "text-sentiment",
