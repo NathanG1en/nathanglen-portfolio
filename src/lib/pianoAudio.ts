@@ -20,7 +20,7 @@ export const THOUSAND_MILES_RIFF: RiffStep[] = [
   { notes: ["A#5"], durationMs: 155 },
   { notes: ["B4"], durationMs: 155 },
   { notes: ["A#5"], durationMs: 310 },
-  { notes: ["G#5"], durationMs: 760 },
+  { notes: ["F#5"], durationMs: 760 },
 ];
 
 class PianoSoundEngine {
