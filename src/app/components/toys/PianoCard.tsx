@@ -18,10 +18,6 @@ interface PianoKey {
 }
 
 const WHITE_KEYS: PianoKey[] = [
-  { note: "B3", freq: 246.94 },
-  { note: "C4", freq: 261.63 },
-  { note: "D4", freq: 293.66 },
-  { note: "E4", freq: 329.63 },
   { note: "F4", freq: 349.23 },
   { note: "G4", freq: 392.0 },
   { note: "A4", freq: 440.0 },
@@ -29,43 +25,55 @@ const WHITE_KEYS: PianoKey[] = [
   { note: "C5", freq: 523.25 },
   { note: "D5", freq: 587.33 },
   { note: "E5", freq: 659.25 },
+  { note: "F5", freq: 698.46 },
+  { note: "G5", freq: 783.99 },
+  { note: "A5", freq: 880.0 },
+  { note: "B5", freq: 987.77 },
 ];
 
 const BLACK_KEYS: PianoKey[] = [
-  { note: "C#4", freq: 277.18, isSharp: true, afterWhiteIndex: 1 },
-  { note: "D#4", freq: 311.13, isSharp: true, afterWhiteIndex: 2 },
-  { note: "F#4", freq: 369.99, isSharp: true, afterWhiteIndex: 4 },
-  { note: "G#4", freq: 415.3, isSharp: true, afterWhiteIndex: 5 },
-  { note: "A#4", freq: 466.16, isSharp: true, afterWhiteIndex: 6 },
-  { note: "C#5", freq: 554.37, isSharp: true, afterWhiteIndex: 8 },
-  { note: "D#5", freq: 622.25, isSharp: true, afterWhiteIndex: 9 },
+  { note: "F#4", freq: 369.99, isSharp: true, afterWhiteIndex: 0 },
+  { note: "G#4", freq: 415.3, isSharp: true, afterWhiteIndex: 1 },
+  { note: "A#4", freq: 466.16, isSharp: true, afterWhiteIndex: 2 },
+  { note: "C#5", freq: 554.37, isSharp: true, afterWhiteIndex: 4 },
+  { note: "D#5", freq: 622.25, isSharp: true, afterWhiteIndex: 5 },
+  { note: "F#5", freq: 739.99, isSharp: true, afterWhiteIndex: 7 },
+  { note: "G#5", freq: 830.61, isSharp: true, afterWhiteIndex: 8 },
+  { note: "A#5", freq: 932.33, isSharp: true, afterWhiteIndex: 9 },
 ];
 
 const ALL_KEYS = [...WHITE_KEYS, ...BLACK_KEYS];
 
 export default function PianoCard() {
   const timersRef = useRef<number[]>([]);
-  const [activeNote, setActiveNote] = useState<string | null>(null);
+  const [activeNotes, setActiveNotes] = useState<string[]>([]);
   const [isPlayingRiff, setIsPlayingRiff] = useState(false);
   const [voice, setVoice] = useState<PianoVoice>("piano");
 
-  const playNote = (note: string, durationMs = 450, chosenVoice = voice) => {
-    const key = ALL_KEYS.find((k) => k.note === note);
-    if (!key) return;
+  const playNotes = (notes: string[], durationMs = 450, chosenVoice = voice) => {
+    const matched = notes
+      .map((n) => ALL_KEYS.find((k) => k.note === n))
+      .filter((k): k is PianoKey => Boolean(k));
+    if (matched.length === 0) return;
 
-    setActiveNote(note);
+    const labels = matched.map((m) => m.note);
+    setActiveNotes(labels);
     window.setTimeout(() => {
-      setActiveNote((curr) => (curr === note ? null : curr));
-    }, Math.min(durationMs, 260));
+      setActiveNotes((curr) =>
+        curr.filter((item) => !labels.includes(item))
+      );
+    }, Math.min(durationMs, 240));
 
-    pianoEngine.play(key.freq, chosenVoice, durationMs / 1000 + 0.75);
+    for (const key of matched) {
+      pianoEngine.play(key.freq, chosenVoice, durationMs / 1000 + 0.75);
+    }
   };
 
   const stopRiff = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
     timersRef.current = [];
     setIsPlayingRiff(false);
-    setActiveNote(null);
+    setActiveNotes([]);
   };
 
   const playRiff = () => {
@@ -79,7 +87,7 @@ export default function PianoCard() {
 
     THOUSAND_MILES_RIFF.forEach((step) => {
       const id = window.setTimeout(() => {
-        playNote(step.note, step.durationMs + 180, voice);
+        playNotes(step.notes, step.durationMs + 220, voice);
       }, elapsed);
       timersRef.current.push(id);
       elapsed += step.durationMs;
@@ -87,8 +95,8 @@ export default function PianoCard() {
 
     const endId = window.setTimeout(() => {
       setIsPlayingRiff(false);
-      setActiveNote(null);
-    }, elapsed + 120);
+      setActiveNotes([]);
+    }, elapsed + 140);
     timersRef.current.push(endId);
   };
 
@@ -157,13 +165,13 @@ export default function PianoCard() {
         <div className="mb-2 h-1.5 w-full rounded-[2px] bg-wood" />
         <div className="relative flex h-32 w-full gap-1">
           {WHITE_KEYS.map((key) => {
-            const active = activeNote === key.note;
+            const active = activeNotes.includes(key.note);
             return (
               <button
                 key={key.note}
                 type="button"
                 aria-label={`Play ${key.note}`}
-                onPointerDown={() => playNote(key.note)}
+                onPointerDown={() => playNotes([key.note])}
                 className={`relative flex flex-1 items-end justify-center rounded-b-[3px] border-2 pb-2 font-mono text-[10px] transition-all duration-75 ${
                   active
                     ? "translate-y-0.5 border-accent bg-accent-soft text-accent shadow-none"
@@ -176,7 +184,7 @@ export default function PianoCard() {
           })}
 
           {BLACK_KEYS.map((key) => {
-            const active = activeNote === key.note;
+            const active = activeNotes.includes(key.note);
             const leftPercent =
               (((key.afterWhiteIndex ?? 0) + 1) / WHITE_KEYS.length) * 100;
 
@@ -187,7 +195,7 @@ export default function PianoCard() {
                 aria-label={`Play ${key.note}`}
                 onPointerDown={(e) => {
                   e.stopPropagation();
-                  playNote(key.note);
+                  playNotes([key.note]);
                 }}
                 style={{ left: `calc(${leftPercent}% - 3.2%)` }}
                 className={`absolute top-0 z-20 h-[58%] w-[6.4%] rounded-b-[3px] border-2 transition-all duration-75 ${
@@ -206,7 +214,7 @@ export default function PianoCard() {
             Click or tap keys to play
           </span>
           <span className="font-mono">
-            {activeNote ? `Note: ${activeNote}` : "B3 — E5"}
+            {activeNotes.length > 0 ? `Note: ${activeNotes.join(" + ")}` : "F4 — B5"}
           </span>
         </div>
       </div>

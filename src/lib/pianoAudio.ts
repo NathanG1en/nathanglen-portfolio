@@ -6,21 +6,21 @@ export const PIANO_VOICES: { id: PianoVoice; label: string }[] = [
   { id: "celesta", label: "Celesta" },
 ];
 
-export const THOUSAND_MILES_RIFF: { note: string; durationMs: number }[] = [
-  { note: "B4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "B3", durationMs: 210 },
-  { note: "B4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "B3", durationMs: 210 },
-  { note: "A#4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "B3", durationMs: 210 },
-  { note: "A#4", durationMs: 210 },
-  { note: "F#4", durationMs: 210 },
-  { note: "D#4", durationMs: 210 },
-  { note: "E4", durationMs: 210 },
-  { note: "F#4", durationMs: 420 },
+export interface RiffStep {
+  notes: string[];
+  durationMs: number;
+}
+
+// Pickup dyad (F#4+B4) + measure from "A Thousand Miles" sheet music (at ~96 BPM)
+export const THOUSAND_MILES_RIFF: RiffStep[] = [
+  { notes: ["F#4", "B4"], durationMs: 155 },
+  { notes: ["B5"], durationMs: 155 },
+  { notes: ["B4"], durationMs: 155 },
+  { notes: ["B5"], durationMs: 155 },
+  { notes: ["A#5"], durationMs: 155 },
+  { notes: ["B4"], durationMs: 155 },
+  { notes: ["A#5"], durationMs: 310 },
+  { notes: ["G#5"], durationMs: 760 },
 ];
 
 class PianoSoundEngine {

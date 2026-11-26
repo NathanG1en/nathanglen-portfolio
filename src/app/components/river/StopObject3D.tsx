@@ -17,19 +17,25 @@ interface StopObject3DProps {
 }
 
 const PIANO_NOTES: { label: string; freq: number; isSharp?: boolean; xPos: number }[] = [
-  { label: "B3", freq: 246.94, xPos: -1.35 },
-  { label: "C4", freq: 261.63, xPos: -0.96 },
-  { label: "C#4", freq: 277.18, isSharp: true, xPos: -0.77 },
-  { label: "D4", freq: 293.66, xPos: -0.58 },
-  { label: "D#4", freq: 311.13, isSharp: true, xPos: -0.39 },
-  { label: "E4", freq: 329.63, xPos: -0.2 },
-  { label: "F4", freq: 349.23, xPos: 0.19 },
-  { label: "F#4", freq: 369.99, isSharp: true, xPos: 0.38 },
-  { label: "G4", freq: 392.0, xPos: 0.58 },
-  { label: "G#4", freq: 415.3, isSharp: true, xPos: 0.77 },
-  { label: "A4", freq: 440.0, xPos: 0.96 },
-  { label: "A#4", freq: 466.16, isSharp: true, xPos: 1.15 },
-  { label: "B4", freq: 493.88, xPos: 1.35 },
+  { label: "F4", freq: 349.23, xPos: -1.35 },
+  { label: "F#4", freq: 369.99, isSharp: true, xPos: -1.21 },
+  { label: "G4", freq: 392.0, xPos: -1.08 },
+  { label: "G#4", freq: 415.3, isSharp: true, xPos: -0.94 },
+  { label: "A4", freq: 440.0, xPos: -0.81 },
+  { label: "A#4", freq: 466.16, isSharp: true, xPos: -0.67 },
+  { label: "B4", freq: 493.88, xPos: -0.54 },
+  { label: "C5", freq: 523.25, xPos: -0.27 },
+  { label: "C#5", freq: 554.37, isSharp: true, xPos: -0.13 },
+  { label: "D5", freq: 587.33, xPos: 0.0 },
+  { label: "D#5", freq: 622.25, isSharp: true, xPos: 0.14 },
+  { label: "E5", freq: 659.25, xPos: 0.27 },
+  { label: "F5", freq: 698.46, xPos: 0.54 },
+  { label: "F#5", freq: 739.99, isSharp: true, xPos: 0.68 },
+  { label: "G5", freq: 783.99, xPos: 0.81 },
+  { label: "G#5", freq: 830.61, isSharp: true, xPos: 0.95 },
+  { label: "A5", freq: 880.0, xPos: 1.08 },
+  { label: "A#5", freq: 932.33, isSharp: true, xPos: 1.22 },
+  { label: "B5", freq: 987.77, xPos: 1.35 },
 ];
 
 function makePixelTexture(
@@ -83,8 +89,10 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
     let elapsed = 0;
     THOUSAND_MILES_RIFF.forEach((step) => {
       const id = window.setTimeout(() => {
-        const found = PIANO_NOTES.find((n) => n.label === step.note);
-        if (found) playPianoFreq(found.label, found.freq);
+        for (const noteLabel of step.notes) {
+          const found = PIANO_NOTES.find((n) => n.label === noteLabel);
+          if (found) playPianoFreq(found.label, found.freq);
+        }
       }, elapsed);
       riffTimersRef.current.push(id);
       elapsed += step.durationMs;
@@ -215,8 +223,8 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
       PIANO_NOTES.forEach((n) => {
         const isSharp = Boolean(n.isSharp);
         const geo = isSharp
-          ? new THREE.BoxGeometry(0.16, 0.16, 0.68)
-          : new THREE.BoxGeometry(0.32, 0.14, 1.05);
+          ? new THREE.BoxGeometry(0.14, 0.16, 0.68)
+          : new THREE.BoxGeometry(0.24, 0.14, 1.05);
         const mat = new THREE.MeshStandardMaterial({
           color: isSharp ? 0x1e201e : 0xf7f3e8,
           roughness: 0.6,
