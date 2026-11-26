@@ -3,24 +3,82 @@
 @tailwind utilities;
 
 :root {
-  --background: #EBE9D6;
-  --foreground: #121212;
+  --bg: #eef2e3;
+  --surface: #fbf8ee;
+  --surface-muted: #e6e0cc;
+  --border: #cfc6ae;
+  --border-strong: #9e8d6f;
+  --ink: #1f241c;
+  --ink-muted: #555c4d;
+
+  --forest: #2f6b47;
+  --forest-soft: #deebd9;
+  --clay: #b85d40;
+  --clay-soft: #f3e1d8;
+  --river: #356d82;
+  --river-soft: #dcecef;
+  --wood: #7b4e2b;
+  --lantern: #e6ad35;
+
+  --accent: var(--forest);
+  --accent-soft: var(--forest-soft);
+  --accent-ink: #fbf8ee;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-accent="clay"] {
+  --accent: var(--clay);
+  --accent-soft: var(--clay-soft);
+  --accent-ink: #fbf8ee;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.dark {
+  --bg: #101916;
+  --surface: #18231e;
+  --surface-muted: #212e28;
+  --border: #2f3f37;
+  --border-strong: #4e5b4e;
+  --ink: #f2ede0;
+  --ink-muted: #a6b0a1;
+
+  --forest: #74c28e;
+  --forest-soft: #1c3326;
+  --clay: #e28365;
+  --clay-soft: #31211c;
+  --river: #6faeb4;
+  --river-soft: #1a2d34;
+  --wood: #9d6c45;
+  --lantern: #ffca58;
+
+  --accent: var(--forest);
+  --accent-soft: var(--forest-soft);
+  --accent-ink: #0e1612;
+}
+
+.dark[data-accent="clay"] {
+  --accent: var(--clay);
+  --accent-soft: var(--clay-soft);
+  --accent-ink: #160f0d;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle woven parchment / storybook grass texture */
+.storybook-ground {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}

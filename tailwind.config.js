@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -7,40 +8,46 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+      },
       colors: {
-        neo: {
-          cream: '#EBE9D6',
-          green: '#89C978',
-          yellow: '#FDD835',
-          red: '#FF6B6B',
-          blue: '#4ECDC4',
-          black: '#121212',
-          white: '#ffffff',
-        }
+        desk: {
+          bg: "var(--bg)",
+          surface: "var(--surface)",
+          muted: "var(--surface-muted)",
+          border: "var(--border)",
+          "border-strong": "var(--border-strong)",
+          ink: "var(--ink)",
+          "ink-muted": "var(--ink-muted)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          soft: "var(--accent-soft)",
+          ink: "var(--accent-ink)",
+        },
+        forest: {
+          DEFAULT: "var(--forest)",
+          soft: "var(--forest-soft)",
+        },
+        clay: {
+          DEFAULT: "var(--clay)",
+          soft: "var(--clay-soft)",
+        },
+        river: {
+          DEFAULT: "var(--river)",
+          soft: "var(--river-soft)",
+        },
+        wood: "var(--wood)",
+        lantern: "var(--lantern)",
       },
       boxShadow: {
-        'neo': '5px 5px 0px 0px #000000',
-        'neo-sm': '3px 3px 0px 0px #000000',
-        'neo-lg': '8px 8px 0px 0px #000000',
+        card: "0 2px 0 rgba(56, 44, 28, 0.10), 0 10px 24px -14px rgba(31, 36, 28, 0.14)",
+        "card-hover":
+          "0 4px 0 rgba(56, 44, 28, 0.14), 0 18px 34px -14px rgba(31, 36, 28, 0.22)",
       },
-      borderWidth: {
-        '3': '3px',
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-      },
-      animation: {
-        blink: 'blink 1s step-end infinite',
-      },
-      keyframes: {
-        blink: {
-          '50%': { opacity: 0 },
-        }
-      }
     },
   },
   plugins: [],
-}
-
+};
