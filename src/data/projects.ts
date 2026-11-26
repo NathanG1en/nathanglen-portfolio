@@ -57,7 +57,7 @@ export const PROJECTS: ProjectItem[] = [
       "Matched songs from the Spotify API to a user's heart rate using regression modeling in Python.",
     tech: ["Python", "Spotify API", "Regression"],
     link: "https://github.com/NathanG1en/apple_health",
-    image: "/images/health_buddy_v3.png",
+    image: "/images/health_buddy_v4.png",
   },
   {
     id: "bioinformatics-project",
@@ -83,7 +83,7 @@ export const PROJECTS: ProjectItem[] = [
       "Streamlit web app generating USDA-compliant nutrition labels via the Edamam API.",
     tech: ["Streamlit", "Python", "API"],
     link: "https://github.com/NathanG1en/Food",
-    image: "/images/smart_snacks_pixel_v2.png",
+    image: "/images/smart_snacks_pixel_v3.png",
   },
   {
     id: "text-sentiment",
