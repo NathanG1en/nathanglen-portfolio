@@ -76,13 +76,18 @@ export default function DeckPage() {
   };
 
   return (
-    <main className="storybook-ground min-h-screen pb-24">
-      {/* Storybook Wooden Pier Header */}
-      <section className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-14">
-        <div className="rounded-2xl border-2 border-desk-border bg-desk-surface p-6 shadow-card sm:p-8">
+    <main className="wood-deck min-h-screen pb-24">
+      {/* Timber Cabin Landing Board */}
+      <section className="mx-auto max-w-6xl px-5 pt-8 pb-8 sm:px-8 sm:pt-12">
+        <div className="wood-panel relative rounded-[6px] border-2 border-desk-border bg-desk-surface p-6 shadow-card sm:p-8">
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 h-1.5 w-1.5 bg-desk-border/55" />
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 h-1.5 w-1.5 bg-desk-border/55" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 h-1.5 w-1.5 bg-desk-border/55" />
+          <span aria-hidden="true" className="pointer-events-none absolute right-2.5 bottom-2.5 h-1.5 w-1.5 bg-desk-border/55" />
+
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-5">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-desk-border bg-desk-muted sm:h-20 sm:w-20">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-[4px] border-2 border-desk-border bg-desk-muted sm:h-20 sm:w-20">
                 <Image
                   src="/images/About.png"
                   alt="Nathan Glen"
@@ -94,7 +99,7 @@ export default function DeckPage() {
               </div>
 
               <div className="max-w-xl">
-                <h1 className="text-3xl font-semibold tracking-tight text-desk-ink sm:text-4xl">
+                <h1 className="font-pixel text-3xl font-bold tracking-tight text-desk-ink sm:text-4xl">
                   Nathan Glen
                 </h1>
                 <p className="mt-2 text-base leading-relaxed text-desk-ink-muted">
@@ -109,7 +114,7 @@ export default function DeckPage() {
                     href="/NathanGlenResume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90"
+                    className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     Resume
@@ -118,7 +123,7 @@ export default function DeckPage() {
                     href="https://github.com/NathanG1en"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-desk-border bg-desk-bg px-3 py-2 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong"
+                    className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1.5 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
                   >
                     <Github className="h-3.5 w-3.5" />
                     GitHub
@@ -127,14 +132,14 @@ export default function DeckPage() {
                     href="https://linkedin.com/in/nathan-glen"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-desk-border bg-desk-bg px-3 py-2 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong"
+                    className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1.5 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
                   >
                     <Linkedin className="h-3.5 w-3.5" />
                     LinkedIn
                   </a>
                   <a
                     href="mailto:nathanglen@ufl.edu"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-desk-border bg-desk-bg px-3 py-2 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong"
+                    className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1.5 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     Email
@@ -143,16 +148,15 @@ export default function DeckPage() {
               </div>
             </div>
 
-            {/* Interactive pixel shoreline return to the River */}
             <DeckPierStrip />
           </div>
         </div>
       </section>
 
-      {/* Deck Controls */}
+      {/* Wooden Deck Filter Rail */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b-2 border-desk-border pb-4">
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter deck">
+        <div className="wood-panel mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[6px] border-2 border-desk-border bg-desk-surface/95 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter deck">
             {FILTERS.map((item) => {
               const active = filter === item.id;
               return (
@@ -162,10 +166,10 @@ export default function DeckPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(item.id)}
-                  className={`rounded-xl px-3.5 py-1.5 text-sm transition-colors ${
+                  className={`wood-button rounded-[4px] border-2 px-3.5 py-1.5 font-pixel text-xs font-semibold transition-colors ${
                     active
-                      ? "bg-desk-ink font-medium text-desk-bg"
-                      : "border border-desk-border bg-desk-surface text-desk-ink-muted hover:border-desk-border-strong hover:text-desk-ink"
+                      ? "border-desk-border-strong bg-accent text-accent-ink"
+                      : "border-desk-border bg-desk-muted text-desk-ink hover:border-desk-border-strong"
                   }`}
                 >
                   {item.label}
@@ -178,7 +182,7 @@ export default function DeckPage() {
             <button
               type="button"
               onClick={shuffleDeck}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-desk-border bg-desk-surface px-3 py-1.5 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+              className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1.5 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
             >
               <Shuffle className="h-3.5 w-3.5" />
               Shuffle
@@ -188,7 +192,7 @@ export default function DeckPage() {
                 type="button"
                 onClick={resetDeck}
                 aria-label="Reset deck order"
-                className="inline-flex items-center gap-1 rounded-xl border border-desk-border bg-desk-surface px-2.5 py-1.5 text-xs text-desk-ink-muted transition-colors hover:text-desk-ink"
+                className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-desk-muted px-2.5 py-1.5 font-pixel text-xs font-semibold text-desk-ink-muted transition-colors hover:text-desk-ink"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset
@@ -226,11 +230,16 @@ export default function DeckPage() {
         </div>
       </section>
 
-      {/* Contact section folded cleanly onto the Deck */}
-      <section id="contact" className="mx-auto mt-16 max-w-6xl px-5 sm:px-8">
+      {/* Contact section */}
+      <section id="contact" className="mx-auto mt-14 max-w-6xl px-5 sm:px-8">
         <div className="grid gap-6 md:grid-cols-12 md:items-start">
-          <div className="rounded-2xl border-2 border-desk-border bg-desk-surface p-6 shadow-card md:col-span-5">
-            <h2 className="text-xl font-semibold tracking-tight text-desk-ink">
+          <div className="wood-panel relative rounded-[6px] border-2 border-desk-border bg-desk-surface p-6 shadow-card md:col-span-5">
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 h-1.5 w-1.5 bg-desk-border/55" />
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 h-1.5 w-1.5 bg-desk-border/55" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-1.5 w-1.5 bg-desk-border/55" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 h-1.5 w-1.5 bg-desk-border/55" />
+
+            <h2 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
               Say hello
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-desk-ink-muted">
@@ -241,7 +250,7 @@ export default function DeckPage() {
             <div className="mt-5 space-y-2.5">
               <a
                 href="mailto:nathanglen@ufl.edu"
-                className="flex items-center gap-3 rounded-xl border border-desk-border bg-desk-bg px-3.5 py-2.5 text-sm text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+                className="flex items-center gap-3 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3.5 py-2.5 text-sm text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
               >
                 <Mail className="h-4 w-4 text-accent" />
                 <span>nathanglen@ufl.edu</span>
@@ -250,7 +259,7 @@ export default function DeckPage() {
                 href="https://linkedin.com/in/nathan-glen"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-desk-border bg-desk-bg px-3.5 py-2.5 text-sm text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+                className="flex items-center gap-3 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3.5 py-2.5 text-sm text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
               >
                 <Linkedin className="h-4 w-4 text-accent" />
                 <span>linkedin.com/in/nathan-glen</span>
@@ -259,7 +268,7 @@ export default function DeckPage() {
                 href="https://github.com/NathanG1en"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-desk-border bg-desk-bg px-3.5 py-2.5 text-sm text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+                className="flex items-center gap-3 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3.5 py-2.5 text-sm text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
               >
                 <Github className="h-4 w-4 text-accent" />
                 <span>github.com/NathanG1en</span>

@@ -20,21 +20,21 @@ export default function Header() {
   const isDeck = pathname?.startsWith("/deck");
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b-2 border-desk-border bg-desk-surface/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b-2 border-desk-border bg-desk-surface/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-desk-ink transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 font-pixel text-base font-bold tracking-tight text-desk-ink transition-opacity hover:opacity-80"
         >
           <span
-            className="inline-block h-2.5 w-2.5 rounded-sm bg-river transition-colors"
+            className="inline-block h-3 w-3 rounded-[2px] border border-desk-border bg-river"
             aria-hidden="true"
           />
           <span>Nathan Glen</span>
         </Link>
 
         {/* Primary River / Deck switcher */}
-        <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const active = link.href === "/" ? isRiver : isDeck;
 
@@ -42,10 +42,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-xl px-4 py-1.5 text-sm transition-colors ${
+                className={`rounded-[4px] border-2 px-4 py-1 font-pixel text-sm font-semibold transition-all ${
                   active
-                    ? "bg-accent-soft font-medium text-accent"
-                    : "text-desk-ink-muted hover:bg-desk-muted hover:text-desk-ink"
+                    ? "wood-button border-desk-border bg-accent text-accent-ink"
+                    : "border-transparent text-desk-ink-muted hover:border-desk-border hover:bg-desk-muted hover:text-desk-ink"
                 }`}
               >
                 {link.label}
@@ -54,7 +54,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Light / Dark Toggle */}
+        {/* Day / Night Toggle */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -64,7 +64,7 @@ export default function Header() {
                 ? "Switch to light mode"
                 : "Switch to dark mode"
             }
-            className="inline-flex h-9 items-center gap-2 rounded-xl border border-desk-border bg-desk-bg px-3 text-xs font-medium text-desk-ink-muted transition-colors hover:border-desk-border-strong hover:text-desk-ink"
+            className="wood-button inline-flex h-9 items-center gap-2 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong"
           >
             {mounted && theme === "dark" ? (
               <>
@@ -84,7 +84,7 @@ export default function Header() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-desk-border bg-desk-bg text-desk-ink md:hidden"
+            className="wood-button flex h-9 w-9 items-center justify-center rounded-[4px] border-2 border-desk-border bg-desk-muted text-desk-ink md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -93,8 +93,8 @@ export default function Header() {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="border-t border-desk-border bg-desk-surface px-5 py-3 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Mobile">
+        <div className="border-t-2 border-desk-border bg-desk-surface px-5 py-3 md:hidden">
+          <nav className="flex flex-col gap-1.5" aria-label="Mobile">
             {NAV_LINKS.map((link) => {
               const active = link.href === "/" ? isRiver : isDeck;
 
@@ -103,10 +103,10 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-3 py-2 text-sm ${
+                  className={`rounded-[4px] border-2 px-3 py-2 font-pixel text-sm font-semibold ${
                     active
-                      ? "bg-accent-soft font-medium text-accent"
-                      : "text-desk-ink-muted hover:bg-desk-muted hover:text-desk-ink"
+                      ? "border-desk-border bg-accent text-accent-ink"
+                      : "border-transparent text-desk-ink-muted hover:border-desk-border hover:bg-desk-muted hover:text-desk-ink"
                   }`}
                 >
                   {link.label}

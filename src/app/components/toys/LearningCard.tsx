@@ -57,7 +57,7 @@ export default function LearningCard() {
     <FieldCard id="learning" className="lg:col-span-2">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold tracking-tight text-desk-ink">
+          <h3 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
             Coursework &amp; Certificates
           </h3>
           <p className="mt-1 text-sm text-desk-ink-muted">
@@ -65,13 +65,13 @@ export default function LearningCard() {
           </p>
         </div>
 
-        <div className="flex rounded-xl border border-desk-border bg-desk-muted p-0.5 text-xs">
+        <div className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-xs">
           {COURSE_GROUPS.map((g) => (
             <button
               key={g.id}
               type="button"
               onClick={() => setGroupId(g.id)}
-              className={`rounded-lg px-2.5 py-1 font-medium transition-colors ${
+              className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
                 groupId === g.id
                   ? "bg-desk-surface text-desk-ink shadow-sm"
                   : "text-desk-ink-muted hover:text-desk-ink"
@@ -84,10 +84,12 @@ export default function LearningCard() {
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-12">
-        <ul className="grid gap-2 rounded-xl border border-desk-border bg-desk-muted/70 p-3.5 sm:grid-cols-2 md:col-span-8">
+        <ul className="grid gap-2 rounded-[4px] border-2 border-desk-border bg-desk-muted p-3.5 sm:grid-cols-2 md:col-span-8">
           {activeGroup.courses.map((course) => (
             <li key={course.code} className="flex items-baseline gap-2 text-xs">
-              <span className="shrink-0 font-mono text-accent">{course.code}</span>
+              <span className="shrink-0 font-mono font-semibold text-accent">
+                {course.code}
+              </span>
               <span className="text-desk-ink">{course.name}</span>
             </li>
           ))}
@@ -100,7 +102,7 @@ export default function LearningCard() {
               href={cert.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-xl border border-desk-border bg-desk-bg px-3 py-2 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+              className="wood-button flex items-center justify-between rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-2 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
             >
               <span className="inline-flex items-center gap-2">
                 <FileText className="h-3.5 w-3.5 text-accent" />

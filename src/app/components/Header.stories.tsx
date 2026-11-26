@@ -26,9 +26,9 @@ export const Default: Story = {
 export const CssCheck: Story = {
   play: async ({ canvas }) => {
     const banner = canvas.getByRole("banner");
-    // Header uses border-desk-border (#cfc6ae in light mode) — verifies globals.css + Tailwind loaded
+    // Header uses border-desk-border (#784b2a in light mode) — verifies globals.css + Tailwind loaded
     await expect(getComputedStyle(banner).borderBottomColor).toBe(
-      "rgb(207, 198, 174)"
+      "rgb(120, 75, 42)"
     );
   },
 };

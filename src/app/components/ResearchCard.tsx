@@ -11,7 +11,7 @@ export default function ResearchCard() {
   return (
     <FieldCard id="research" className="lg:col-span-2">
       <div className="grid gap-5 sm:grid-cols-12 sm:items-start">
-        <div className="relative h-44 w-full overflow-hidden rounded-xl border border-desk-border bg-desk-muted sm:col-span-5 sm:h-48">
+        <div className="relative h-44 w-full overflow-hidden rounded-[4px] border-2 border-desk-border bg-desk-muted sm:col-span-5 sm:h-48">
           <Image
             src="/images/Cancers.png"
             alt="Comparative oncology research diagram"
@@ -22,7 +22,7 @@ export default function ResearchCard() {
         </div>
 
         <div className="flex flex-1 flex-col sm:col-span-7">
-          <h3 className="text-lg font-semibold tracking-tight text-desk-ink">
+          <h3 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
             Graim Lab — Comparative Oncology &amp; COSMIC Bias
           </h3>
           <p className="mt-1 text-xs text-desk-ink-muted">
@@ -36,7 +36,7 @@ export default function ResearchCard() {
           </p>
 
           {expanded && (
-            <div className="mt-3 space-y-2 border-t border-desk-border pt-3 text-xs leading-relaxed text-desk-ink-muted">
+            <div className="mt-3 space-y-2 border-t-2 border-desk-border pt-3 text-xs leading-relaxed text-desk-ink-muted">
               <p>
                 Comparative oncology relies on overlap in comparable genes
                 between dogs and humans. Building on prior Differential Gene
@@ -57,7 +57,7 @@ export default function ResearchCard() {
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-xl border border-desk-border bg-desk-muted px-3 py-1.5 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+              className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1.5 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
             >
               {expanded ? (
                 <>

@@ -62,7 +62,6 @@ export default function RiverExperience() {
     setDrawerOpen(true);
   };
 
-  // Scroll wheel & keyboard controls
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
       if (onFoot) return;
@@ -157,7 +156,7 @@ export default function RiverExperience() {
                 setTargetProgress(null);
                 setIsFloating((f) => !f);
               }}
-              className="pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-desk-border bg-desk-surface/95 px-3.5 py-1.5 text-xs font-medium text-desk-ink shadow-card backdrop-blur-sm transition-colors hover:border-desk-border-strong"
+              className="wood-button pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-surface/95 px-3.5 py-1.5 font-pixel text-xs font-semibold text-desk-ink backdrop-blur-sm transition-colors hover:border-desk-border-strong"
             >
               {isFloating ? (
                 <>
@@ -179,7 +178,7 @@ export default function RiverExperience() {
                 setTargetProgress(null);
                 setOnFoot(true);
               }}
-              className="pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-desk-border bg-desk-surface/95 px-3.5 py-1.5 text-xs font-medium text-desk-ink shadow-card backdrop-blur-sm transition-colors hover:border-desk-border-strong"
+              className="wood-button pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-surface/95 px-3.5 py-1.5 font-pixel text-xs font-semibold text-desk-ink backdrop-blur-sm transition-colors hover:border-desk-border-strong"
             >
               <Footprints className="h-3.5 w-3.5 text-accent" />
               Step out (E)
@@ -190,12 +189,12 @@ export default function RiverExperience() {
             <button
               type="button"
               onClick={() => setOnFoot(false)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-desk-border bg-desk-surface/95 px-3.5 py-1.5 text-xs font-medium text-desk-ink shadow-card backdrop-blur-sm transition-colors hover:border-desk-border-strong"
+              className="wood-button inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-surface/95 px-3.5 py-1.5 font-pixel text-xs font-semibold text-desk-ink backdrop-blur-sm transition-colors hover:border-desk-border-strong"
             >
               <Ship className="h-3.5 w-3.5 text-river" />
               Board boat (E)
             </button>
-            <span className="rounded-xl border border-desk-border bg-desk-surface/90 px-3 py-1.5 text-xs text-desk-ink-muted shadow-card backdrop-blur-sm">
+            <span className="rounded-[4px] border-2 border-desk-border bg-desk-surface/90 px-3 py-1.5 text-xs text-desk-ink-muted shadow-card backdrop-blur-sm">
               WASD / Arrows or click bank to walk · walk onto the Deck pier
             </span>
           </div>
@@ -203,7 +202,7 @@ export default function RiverExperience() {
 
         <Link
           href="/deck"
-          className="pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink shadow-card transition-opacity hover:opacity-90"
+          className="wood-button pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
         >
           Go to Deck
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -213,7 +212,7 @@ export default function RiverExperience() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-desk-border bg-desk-surface/95 px-3.5 py-1.5 text-xs font-medium text-desk-ink shadow-card backdrop-blur-sm hover:border-desk-border-strong"
+            className="wood-button pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-desk-surface/95 px-3.5 py-1.5 font-pixel text-xs font-semibold text-desk-ink backdrop-blur-sm hover:border-desk-border-strong"
           >
             <Compass className="h-3.5 w-3.5 text-accent" />
             {activeStop.label}
@@ -226,11 +225,11 @@ export default function RiverExperience() {
         <aside
           data-river-drawer
           aria-label={activeStop.title}
-          className="fixed right-4 bottom-20 left-4 z-20 max-h-[66vh] overflow-y-auto rounded-2xl border-2 border-desk-border bg-desk-surface/95 p-5 shadow-card-hover backdrop-blur-md sm:top-20 sm:right-6 sm:bottom-auto sm:left-auto sm:w-80 md:w-96"
+          className="wood-panel fixed right-4 bottom-20 left-4 z-20 max-h-[66vh] overflow-y-auto rounded-[6px] border-2 border-desk-border bg-desk-surface/95 p-5 shadow-card-hover backdrop-blur-md sm:top-20 sm:right-6 sm:bottom-auto sm:left-auto sm:w-80 md:w-96"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h1 className="text-lg font-semibold tracking-tight text-desk-ink">
+              <h1 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
                 {activeStop.title}
               </h1>
               <p className="text-xs text-desk-ink-muted">{activeStop.subtitle}</p>
@@ -239,7 +238,7 @@ export default function RiverExperience() {
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label="Hide stop details"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-desk-border bg-desk-muted text-desk-ink-muted transition-colors hover:text-desk-ink"
+              className="wood-button flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border-2 border-desk-border bg-desk-muted text-desk-ink-muted transition-colors hover:text-desk-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -256,10 +255,10 @@ export default function RiverExperience() {
             {activeStop.body}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-desk-border pt-3">
+          <div className="mt-4 flex flex-wrap gap-2 border-t-2 border-desk-border/50 pt-3">
             <Link
               href="/deck"
-              className="inline-flex items-center gap-1 rounded-xl bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90"
+              className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-accent px-3 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
             >
               Open on Deck
               <ArrowUpRight className="h-3 w-3" />
@@ -271,7 +270,7 @@ export default function RiverExperience() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-xl border border-desk-border bg-desk-muted px-3 py-1.5 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+                  className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1.5 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
                 >
                   {item.label}
                   <ArrowUpRight className="h-3 w-3" />
@@ -280,7 +279,7 @@ export default function RiverExperience() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="inline-flex items-center gap-1 rounded-xl border border-desk-border bg-desk-muted px-3 py-1.5 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
+                  className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-desk-muted px-3 py-1.5 font-pixel text-xs font-semibold text-desk-ink transition-colors hover:border-desk-border-strong hover:text-accent"
                 >
                   {item.label}
                   <ArrowUpRight className="h-3 w-3" />
@@ -294,7 +293,7 @@ export default function RiverExperience() {
       {/* Bottom Waypoint Strip */}
       <nav
         aria-label="River stops"
-        className="fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-2xl border-2 border-desk-border bg-desk-surface/95 px-2 py-1.5 shadow-card backdrop-blur-md"
+        className="wood-panel fixed bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-[6px] border-2 border-desk-border bg-desk-surface/95 px-2 py-1.5 shadow-card backdrop-blur-md"
       >
         {RIVER_STOPS.map((stop) => {
           const active = activeStop.id === stop.id;
@@ -305,9 +304,9 @@ export default function RiverExperience() {
               onClick={() => navigateToStop(stop)}
               title={stop.label}
               aria-current={active ? "step" : undefined}
-              className={`min-h-[32px] rounded-xl px-2.5 py-1 text-xs transition-colors ${
+              className={`min-h-[32px] rounded-[4px] px-2.5 py-1 font-pixel text-xs transition-colors ${
                 active
-                  ? "bg-accent font-medium text-accent-ink"
+                  ? "border border-desk-border bg-accent font-semibold text-accent-ink"
                   : "text-desk-ink-muted hover:bg-desk-muted hover:text-desk-ink"
               }`}
             >

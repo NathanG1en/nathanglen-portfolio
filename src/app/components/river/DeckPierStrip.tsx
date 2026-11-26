@@ -8,11 +8,12 @@ import {
   NIGHT_PALETTE,
   drawPixelTree,
   drawWoodenBoat,
+  pxCircle,
   pxRect,
 } from "./pixelSprites";
 
 /**
- * Compact animated pixel-art shoreline strip for /deck, letting visitors click
+ * Animated pixel-art wooden pier strip for /deck, letting visitors click
  * the waiting canal boat to step back onto the river.
  */
 export default function DeckPierStrip() {
@@ -28,7 +29,7 @@ export default function DeckPierStrip() {
     if (!ctx) return;
 
     canvas.width = 240;
-    canvas.height = 54;
+    canvas.height = 60;
     ctx.imageSmoothingEnabled = false;
 
     let rafId = 0;
@@ -50,35 +51,52 @@ export default function DeckPierStrip() {
       const w = canvas.width;
       const h = canvas.height;
 
-      // Meadow bank on left, water on right
+      // Grassy bank & river channel
       pxRect(ctx, 0, 0, w, h, pal.meadowBase);
       pxRect(ctx, 132, 0, w - 132, h, pal.waterShallow);
       pxRect(ctx, 140, 0, w - 140, h, pal.waterMid);
-      pxRect(ctx, 152, 0, w - 152, h, pal.waterDeep);
+      pxRect(ctx, 154, 0, w - 154, h, pal.waterDeep);
       pxRect(ctx, 128, 0, 4, h, pal.sand);
 
-      // Gentle water glints
+      // Animated water glints
       for (let i = 0; i < 6; i++) {
-        const gx = 148 + ((i * 27 + Math.floor(t * 8)) % 80);
-        const gy = 8 + i * 7;
+        const gx = 150 + ((i * 27 + Math.floor(t * 8)) % 82);
+        const gy = 8 + i * 8;
         pxRect(ctx, gx, gy, 6, 1, pal.waterHighlight);
       }
 
-      // Trees on meadow edge
-      drawPixelTree(ctx, 22, 34, 0.95, pal);
-      drawPixelTree(ctx, 56, 22, 0.8, pal);
+      // Trees & wildflowers
+      drawPixelTree(ctx, 20, 38, 0.95, pal);
+      drawPixelTree(ctx, 54, 22, 0.8, pal);
+      pxRect(ctx, 36, 48, 2, 2, pal.flowerColors[0]);
+      pxRect(ctx, 64, 46, 2, 2, pal.flowerColors[1]);
 
-      // Wooden pier extending to boat
-      pxRect(ctx, 76, 22, 68, 12, pal.woodDark);
-      for (let px = 78; px < 142; px += 6) {
-        pxRect(ctx, px, 23, 4, 10, pal.woodLight);
+      // Wooden deck planks extending into pier
+      pxRect(ctx, 0, 20, 144, 20, pal.woodDark);
+      for (let px = 2; px < 142; px += 6) {
+        pxRect(ctx, px, 22, 4, 16, pal.woodLight);
       }
-      pxRect(ctx, 138, 19, 2, 4, pal.woodDark);
-      pxRect(ctx, 138, 33, 2, 4, pal.woodDark);
+      // Pier posts & warm lantern
+      pxRect(ctx, 138, 17, 3, 5, pal.woodDark);
+      pxRect(ctx, 138, 38, 3, 5, pal.woodDark);
+      pxRect(ctx, 94, 14, 2, 7, pal.woodDark);
+      ctx.save();
+      ctx.globalAlpha = isDark ? 0.38 : 0.22;
+      pxCircle(ctx, 95, 13, 6, pal.lanternGlow);
+      ctx.restore();
+      pxRect(ctx, 94, 12, 3, 3, pal.lanternGlow);
 
-      // Waiting canal boat gently bobbing
+      // Waiting canal boat
       const bob = reduced ? 0 : Math.sin(t * 2.4) * 1.4;
-      drawWoodenBoat(ctx, 166, 28 + bob, 0.04, pal, isDark, false);
+      drawWoodenBoat(ctx, 172, 30 + bob, 0.04, pal, isDark, false);
+
+      if (isDark && !reduced) {
+        for (let f = 0; f < 4; f++) {
+          const fx = 160 + Math.sin(t * 1.4 + f * 2) * 16 + f * 14;
+          const fy = 12 + Math.cos(t * 1.1 + f) * 10 + f * 8;
+          pxRect(ctx, fx, fy, 1, 1, pal.lanternGlow);
+        }
+      }
     };
 
     rafId = requestAnimationFrame(tick);
@@ -90,14 +108,14 @@ export default function DeckPierStrip() {
       type="button"
       onClick={() => router.push("/")}
       aria-label="Board the boat and return to the river"
-      className="group relative block h-24 w-full overflow-hidden rounded-2xl border-2 border-desk-border bg-desk-muted shadow-card transition-all hover:-translate-y-0.5 hover:border-desk-border-strong hover:shadow-card-hover sm:w-80"
+      className="wood-panel group relative block h-28 w-full overflow-hidden rounded-[6px] border-2 border-desk-border bg-desk-muted shadow-card transition-all hover:-translate-y-0.5 hover:border-desk-border-strong hover:shadow-card-hover lg:w-80"
     >
       <canvas
         ref={canvasRef}
         style={{ imageRendering: "pixelated" }}
         className="h-full w-full"
       />
-      <span className="absolute right-3 bottom-2.5 rounded-xl border border-desk-border bg-desk-surface/95 px-2.5 py-1 text-xs font-medium text-desk-ink shadow-sm transition-colors group-hover:text-accent">
+      <span className="wood-button absolute right-2.5 bottom-2.5 rounded-[4px] border-2 border-desk-border bg-desk-surface/95 px-2.5 py-1 font-pixel text-xs font-semibold text-desk-ink transition-colors group-hover:text-accent">
         Board boat → River
       </span>
     </button>

@@ -544,7 +544,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
       <div
         ref={containerRef}
         style={{ touchAction: "none" }}
-        className="relative h-52 w-full cursor-grab overflow-hidden rounded-xl border border-desk-border bg-desk-muted active:cursor-grabbing"
+        className="relative h-52 w-full cursor-grab overflow-hidden rounded-[4px] border-2 border-desk-border bg-desk-muted active:cursor-grabbing"
       >
         {webglFailed && (
           <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs text-desk-ink-muted">

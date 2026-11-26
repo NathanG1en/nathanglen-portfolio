@@ -2,62 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/pixelify-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/pixelify-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --bg: #eef2e3;
-  --surface: #fbf8ee;
-  --surface-muted: #e6e0cc;
-  --border: #cfc6ae;
-  --border-strong: #9e8d6f;
-  --ink: #1f241c;
-  --ink-muted: #555c4d;
+  --bg: #b9834f;
+  --surface: #f5ebd5;
+  --surface-muted: #e6d6b5;
+  --border: #784b2a;
+  --border-strong: #4e2d15;
+  --ink: #24180f;
+  --ink-muted: #5d4531;
 
   --forest: #2f6b47;
-  --forest-soft: #deebd9;
-  --clay: #b85d40;
-  --clay-soft: #f3e1d8;
+  --forest-soft: #d7e5cf;
+  --clay: #b85639;
+  --clay-soft: #f0d7cc;
   --river: #356d82;
-  --river-soft: #dcecef;
-  --wood: #7b4e2b;
+  --river-soft: #d6e7ea;
+  --wood: #966037;
+  --wood-dark: #5e381c;
+  --wood-light: #cfa16f;
   --lantern: #e6ad35;
 
   --accent: var(--forest);
   --accent-soft: var(--forest-soft);
-  --accent-ink: #fbf8ee;
+  --accent-ink: #fbf6ea;
 }
 
 :root[data-accent="clay"] {
   --accent: var(--clay);
   --accent-soft: var(--clay-soft);
-  --accent-ink: #fbf8ee;
+  --accent-ink: #fbf6ea;
 }
 
 .dark {
-  --bg: #101916;
-  --surface: #18231e;
-  --surface-muted: #212e28;
-  --border: #2f3f37;
-  --border-strong: #4e5b4e;
-  --ink: #f2ede0;
-  --ink-muted: #a6b0a1;
+  --bg: #241911;
+  --surface: #332419;
+  --surface-muted: #291c13;
+  --border: #5a3b24;
+  --border-strong: #855a39;
+  --ink: #f4e9d3;
+  --ink-muted: #bfa98b;
 
   --forest: #74c28e;
-  --forest-soft: #1c3326;
+  --forest-soft: #1e3528;
   --clay: #e28365;
-  --clay-soft: #31211c;
+  --clay-soft: #38221b;
   --river: #6faeb4;
-  --river-soft: #1a2d34;
-  --wood: #9d6c45;
+  --river-soft: #1b2f36;
+  --wood: #4f3420;
+  --wood-dark: #191009;
+  --wood-light: #7c5234;
   --lantern: #ffca58;
 
   --accent: var(--forest);
   --accent-soft: var(--forest-soft);
-  --accent-ink: #0e1612;
+  --accent-ink: #111b15;
 }
 
 .dark[data-accent="clay"] {
   --accent: var(--clay);
   --accent-soft: var(--clay-soft);
-  --accent-ink: #160f0d;
+  --accent-ink: #18100c;
 }
 
 html {
@@ -72,10 +98,86 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle woven parchment / storybook grass texture */
-.storybook-ground {
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 20px 20px;
+/* Pixel-art cedar deck planks (Day: sunlit oak/cedar, Night: warm walnut) */
+.wood-deck {
+  background-color: #b7804b;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 44px,
+      #784b2a 44px,
+      #784b2a 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 232, 188, 0.12) 0px,
+      rgba(255, 232, 188, 0.12) 4px,
+      transparent 4px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 140px,
+      rgba(94, 56, 28, 0.22) 140px,
+      rgba(94, 56, 28, 0.22) 144px
+    );
+}
+
+.dark .wood-deck {
+  background-color: #261a12;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 44px,
+      #140c07 44px,
+      #140c07 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 210, 145, 0.05) 0px,
+      rgba(255, 210, 145, 0.05) 4px,
+      transparent 4px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 140px,
+      rgba(14, 8, 4, 0.45) 140px,
+      rgba(14, 8, 4, 0.45) 144px
+    );
+}
+
+/* Crisp pixel-art wooden bevel frame */
+.wood-panel {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 206, 0.45),
+    inset 0 -3px 0 rgba(78, 45, 21, 0.22),
+    0 4px 0 rgba(58, 33, 14, 0.28);
+}
+
+.dark .wood-panel {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 218, 160, 0.1),
+    inset 0 -3px 0 rgba(10, 6, 3, 0.45),
+    0 4px 0 rgba(8, 5, 2, 0.55);
+}
+
+.wood-button {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 242, 212, 0.35),
+    inset 0 -2px 0 rgba(48, 25, 10, 0.25),
+    0 2px 0 rgba(58, 33, 14, 0.25);
+}
+
+.wood-button:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(48, 25, 10, 0.2),
+    0 1px 0 rgba(58, 33, 14, 0.2);
 }
 
 ::selection {

@@ -23,7 +23,7 @@ export default function MilesCard() {
     <FieldCard>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-lg font-semibold tracking-tight text-desk-ink">
+          <h3 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
             Running &amp; Walking
           </h3>
           <p className="mt-1 text-sm text-desk-ink-muted">
@@ -31,11 +31,11 @@ export default function MilesCard() {
           </p>
         </div>
 
-        <div className="flex rounded-xl border border-desk-border bg-desk-muted p-0.5 text-[11px]">
+        <div className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-xs">
           <button
             type="button"
             onClick={() => setMode("run")}
-            className={`rounded-lg px-2.5 py-1 font-medium transition-colors ${
+            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
               mode === "run"
                 ? "bg-desk-surface text-desk-ink shadow-sm"
                 : "text-desk-ink-muted hover:text-desk-ink"
@@ -46,7 +46,7 @@ export default function MilesCard() {
           <button
             type="button"
             onClick={() => setMode("walk")}
-            className={`rounded-lg px-2.5 py-1 font-medium transition-colors ${
+            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
               mode === "walk"
                 ? "bg-desk-surface text-desk-ink shadow-sm"
                 : "text-desk-ink-muted hover:text-desk-ink"
@@ -57,26 +57,43 @@ export default function MilesCard() {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-1 flex-col justify-between rounded-xl border border-desk-border bg-desk-muted p-3.5">
-        <svg viewBox="0 0 220 52" className="h-12 w-full" aria-hidden="true">
-          <path
-            d={
+      <div className="mt-4 flex flex-1 flex-col justify-between rounded-[4px] border-2 border-desk-border bg-desk-muted p-3.5">
+        {/* Stepped pixel-art trail elevation profile */}
+        <svg
+          viewBox="0 0 220 52"
+          shapeRendering="crispEdges"
+          className="h-12 w-full"
+          aria-hidden="true"
+        >
+          <polyline
+            points={
               mode === "run"
-                ? "M 4 40 C 38 36, 52 14, 88 22 C 122 30, 148 10, 182 18 C 198 22, 208 16, 216 14"
-                : "M 4 36 C 42 32, 74 28, 110 26 C 145 24, 178 28, 216 22"
+                ? "4,40 28,40 28,32 52,32 52,20 76,20 76,26 108,26 108,32 136,32 136,16 168,16 168,22 196,22 196,14 216,14"
+                : "4,36 40,36 40,30 84,30 84,26 132,26 132,30 176,30 176,22 216,22"
             }
             fill="none"
             className="stroke-accent"
-            strokeWidth="2"
-            strokeLinecap="round"
+            strokeWidth="3"
           />
-          <circle cx="4" cy={mode === "run" ? 40 : 36} r="3" className="fill-accent" />
-          <circle cx="216" cy={mode === "run" ? 14 : 22} r="3" className="fill-accent" />
+          <rect
+            x="2"
+            y={mode === "run" ? 37 : 33}
+            width="6"
+            height="6"
+            className="fill-accent"
+          />
+          <rect
+            x="212"
+            y={mode === "run" ? 11 : 19}
+            width="6"
+            height="6"
+            className="fill-accent"
+          />
         </svg>
 
         <div className="mt-3">
           <div className="mb-1.5 flex items-baseline justify-between font-mono text-xs">
-            <span className="font-medium text-desk-ink">{miles.toFixed(1)} mi</span>
+            <span className="font-semibold text-desk-ink">{miles.toFixed(1)} mi</span>
             <span className="text-desk-ink-muted">
               ~{formatDuration(totalMinutes)} ({paceMinPerMile.toFixed(1)} min/mi)
             </span>
@@ -89,7 +106,7 @@ export default function MilesCard() {
             value={miles}
             onChange={(e) => setMiles(parseFloat(e.target.value))}
             aria-label="Distance in miles"
-            className="h-1.5 w-full cursor-pointer accent-accent"
+            className="h-2 w-full cursor-pointer accent-accent"
           />
         </div>
       </div>

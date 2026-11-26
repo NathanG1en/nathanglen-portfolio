@@ -18,8 +18,8 @@ export default function CourtCard() {
 
   const handleCourtClick = (e: React.MouseEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 240;
-    const y = ((e.clientY - rect.top) / rect.height) * 130;
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 120) * 2;
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 65) * 2;
     setShots((prev) => [...prev.slice(-11), { id: Date.now(), x, y }]);
   };
 
@@ -32,7 +32,7 @@ export default function CourtCard() {
     <FieldCard>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-lg font-semibold tracking-tight text-desk-ink">
+          <h3 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
             Pickleball &amp; Basketball
           </h3>
           <p className="mt-1 text-sm text-desk-ink-muted">
@@ -40,11 +40,11 @@ export default function CourtCard() {
           </p>
         </div>
 
-        <div className="flex rounded-xl border border-desk-border bg-desk-muted p-0.5 text-[11px]">
+        <div className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-xs">
           <button
             type="button"
             onClick={() => switchSport("pickleball")}
-            className={`rounded-lg px-2.5 py-1 font-medium transition-colors ${
+            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
               sport === "pickleball"
                 ? "bg-desk-surface text-desk-ink shadow-sm"
                 : "text-desk-ink-muted hover:text-desk-ink"
@@ -55,7 +55,7 @@ export default function CourtCard() {
           <button
             type="button"
             onClick={() => switchSport("basketball")}
-            className={`rounded-lg px-2.5 py-1 font-medium transition-colors ${
+            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
               sport === "basketball"
                 ? "bg-desk-surface text-desk-ink shadow-sm"
                 : "text-desk-ink-muted hover:text-desk-ink"
@@ -66,83 +66,56 @@ export default function CourtCard() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl border border-desk-border bg-desk-muted p-2.5">
+      {/* Wooden clipboard frame around pixel-crisp court */}
+      <div className="mt-4 rounded-[4px] border-2 border-desk-border bg-wood p-2 shadow-inner">
         <svg
           viewBox="0 0 240 130"
+          shapeRendering="crispEdges"
           onClick={handleCourtClick}
           role="img"
           aria-label={`Interactive ${sport} court — click to place markers`}
-          className="h-32 w-full cursor-crosshair select-none rounded-lg"
+          className="h-32 w-full cursor-crosshair select-none rounded-[2px] border border-desk-border-strong bg-desk-muted"
         >
           {sport === "pickleball" ? (
-            <g strokeWidth="1.5" fill="none">
-              <rect
-                x="14"
-                y="12"
-                width="212"
-                height="106"
-                rx="3"
-                className="fill-forest-soft/60 stroke-forest/70"
-              />
-              <rect
-                x="88"
-                y="12"
-                width="64"
-                height="106"
-                className="fill-clay-soft/50 stroke-forest/55"
-              />
-              <line
-                x1="120"
-                y1="8"
-                x2="120"
-                y2="122"
-                strokeDasharray="3 3"
-                className="stroke-desk-ink"
-              />
-              <line x1="14" y1="65" x2="88" y2="65" className="stroke-forest/50" />
-              <line x1="152" y1="65" x2="226" y2="65" className="stroke-forest/50" />
+            <g strokeWidth="2" fill="none">
+              <rect x="0" y="0" width="240" height="130" fill="#4f7c46" />
+              <rect x="16" y="14" width="208" height="102" fill="#3b6e52" stroke="#f5ebd5" />
+              <rect x="88" y="14" width="64" height="102" fill="#9a563b" stroke="#f5ebd5" />
+              <line x1="120" y1="8" x2="120" y2="122" strokeDasharray="4 4" stroke="#fbf8ee" />
+              <line x1="16" y1="65" x2="88" y2="65" stroke="#f5ebd5" />
+              <line x1="152" y1="65" x2="224" y2="65" stroke="#f5ebd5" />
             </g>
           ) : (
-            <g strokeWidth="1.5" fill="none">
-              <rect
-                x="14"
-                y="10"
-                width="212"
-                height="110"
-                rx="3"
-                className="fill-clay-soft/45 stroke-clay/70"
-              />
+            <g strokeWidth="2" fill="none">
+              <rect x="0" y="0" width="240" height="130" fill="#b47b47" />
+              <rect x="14" y="10" width="212" height="110" fill="#c78d54" stroke="#f5ebd5" />
               <path
-                d="M 32 10 L 32 34 A 88 84 0 0 0 208 34 L 208 10"
-                className="stroke-clay/70"
+                d="M 32 10 L 32 34 L 46 66 L 78 90 L 120 98 L 162 90 L 194 66 L 208 34 L 208 10"
+                stroke="#f5ebd5"
               />
-              <rect
-                x="90"
-                y="10"
-                width="60"
-                height="62"
-                className="fill-forest-soft/50 stroke-clay/65"
-              />
-              <circle cx="120" cy="72" r="22" className="stroke-clay/65" />
-              <line x1="106" y1="18" x2="134" y2="18" className="stroke-desk-ink" />
-              <circle cx="120" cy="24" r="4.5" className="stroke-clay" />
+              <rect x="90" y="10" width="60" height="62" fill="#2f6b47" stroke="#f5ebd5" />
+              <rect x="100" y="54" width="40" height="36" stroke="#f5ebd5" />
+              <line x1="106" y1="18" x2="134" y2="18" stroke="#24180f" strokeWidth="3" />
+              <rect x="116" y="21" width="8" height="8" stroke="#b85639" fill="none" />
             </g>
           )}
 
           {shots.map((shot, i) => (
             <g key={shot.id}>
-              <circle
-                cx={shot.x}
-                cy={shot.y}
-                r="5"
-                className="fill-accent/25 stroke-accent"
+              <rect
+                x={shot.x - 4}
+                y={shot.y - 4}
+                width="8"
+                height="8"
+                fill="#ffd966"
+                stroke="#24180f"
                 strokeWidth="1.5"
               />
-              <circle cx={shot.x} cy={shot.y} r="2" className="fill-accent" />
               <text
                 x={shot.x + 7}
                 y={shot.y + 3}
-                className="fill-desk-ink-muted font-mono text-[8px]"
+                fill="#fbf8ee"
+                className="font-mono text-[8px] font-bold"
               >
                 {i + 1}
               </text>
@@ -150,14 +123,14 @@ export default function CourtCard() {
           ))}
         </svg>
 
-        <div className="mt-2 flex items-center justify-between text-[11px] text-desk-ink-muted">
+        <div className="mt-2 flex items-center justify-between text-[11px] text-[#f5ebd5]">
           <span className="font-mono">{shots.length} placed</span>
           {shots.length > 0 && (
             <button
               type="button"
               onClick={() => setShots([])}
               aria-label="Clear court markers"
-              className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-desk-ink hover:bg-desk-surface"
+              className="inline-flex items-center gap-1 rounded-[3px] bg-wood-dark px-2 py-0.5 text-[#f5ebd5] hover:opacity-90"
             >
               <RotateCcw className="h-3 w-3" />
               Clear

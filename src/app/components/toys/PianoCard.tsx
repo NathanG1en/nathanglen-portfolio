@@ -164,7 +164,7 @@ export default function PianoCard() {
     <FieldCard className="lg:col-span-2">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold tracking-tight text-desk-ink">
+          <h3 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
             Learning Piano
           </h3>
           <p className="mt-1 text-sm text-desk-ink-muted">
@@ -175,7 +175,7 @@ export default function PianoCard() {
         <button
           type="button"
           onClick={playRiff}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-desk-border bg-desk-muted px-3 py-1.5 text-xs font-medium text-desk-ink transition-colors hover:border-desk-border-strong hover:bg-accent-soft hover:text-accent"
+          className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
         >
           {isPlayingRiff ? (
             <>
@@ -191,7 +191,9 @@ export default function PianoCard() {
         </button>
       </div>
 
-      <div className="relative mt-5 select-none rounded-xl border border-desk-border bg-desk-muted p-2.5">
+      {/* Mahogany wood piano casing */}
+      <div className="relative mt-5 select-none rounded-[4px] border-2 border-desk-border-strong bg-wood-dark p-3 shadow-inner">
+        <div className="mb-2 h-1.5 w-full rounded-[2px] bg-wood" />
         <div className="relative flex h-32 w-full gap-1">
           {WHITE_KEYS.map((key) => {
             const active = activeNote === key.note;
@@ -201,10 +203,10 @@ export default function PianoCard() {
                 type="button"
                 aria-label={`Play ${key.note}`}
                 onPointerDown={() => playNote(key.note)}
-                className={`relative flex flex-1 items-end justify-center rounded-b-lg border pb-2 font-mono text-[10px] transition-all duration-75 ${
+                className={`relative flex flex-1 items-end justify-center rounded-b-[3px] border-2 pb-2 font-mono text-[10px] transition-all duration-75 ${
                   active
-                    ? "translate-y-0.5 border-accent bg-accent-soft text-accent"
-                    : "border-desk-border bg-desk-surface text-desk-ink-muted hover:bg-desk-bg"
+                    ? "translate-y-0.5 border-accent bg-accent-soft text-accent shadow-none"
+                    : "border-[#5a3b24] bg-[#fbf4e4] text-[#5d4531] shadow-[inset_0_-4px_0_#d8c7a8] hover:bg-[#fff9ec]"
                 }`}
               >
                 <span>{key.note.replace(/\d/, "")}</span>
@@ -227,17 +229,17 @@ export default function PianoCard() {
                   playNote(key.note);
                 }}
                 style={{ left: `calc(${leftPercent}% - 3.2%)` }}
-                className={`absolute top-0 z-20 h-[58%] w-[6.4%] rounded-b-md border transition-all duration-75 ${
+                className={`absolute top-0 z-20 h-[58%] w-[6.4%] rounded-b-[3px] border-2 transition-all duration-75 ${
                   active
                     ? "translate-y-0.5 border-accent bg-accent text-accent-ink"
-                    : "border-desk-border-strong bg-desk-ink text-desk-surface hover:opacity-90"
+                    : "border-[#140d08] bg-[#2a1d14] text-[#f5ebd5] shadow-[inset_0_-4px_0_#140d08] hover:bg-[#3a291d]"
                 }`}
               />
             );
           })}
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between text-[11px] text-desk-ink-muted">
+        <div className="mt-2.5 flex items-center justify-between text-[11px] text-[#e6d6b5]">
           <span className="inline-flex items-center gap-1">
             <Volume2 className="h-3 w-3" />
             Click or tap keys to play

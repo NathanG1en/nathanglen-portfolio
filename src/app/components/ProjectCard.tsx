@@ -17,7 +17,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
       interactiveLabel={`Open details for ${project.title}`}
     >
       {project.image && (
-        <div className="relative mb-4 h-40 w-full overflow-hidden rounded-xl border border-desk-border bg-desk-muted">
+        <div className="relative mb-4 h-40 w-full overflow-hidden rounded-[4px] border-2 border-desk-border bg-desk-muted">
           <Image
             src={project.image}
             alt={project.title}
@@ -29,7 +29,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
       )}
 
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-lg font-semibold tracking-tight text-desk-ink">
+        <h3 className="font-pixel text-xl font-bold tracking-tight text-desk-ink">
           {project.title}
         </h3>
         <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-desk-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
@@ -39,17 +39,17 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         {project.description}
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-desk-border pt-3">
+      <div className="mt-4 flex flex-wrap gap-1.5 border-t-2 border-desk-border/50 pt-3">
         {project.tech.slice(0, 3).map((item) => (
           <span
             key={item}
-            className="rounded-md bg-desk-muted px-2 py-0.5 font-mono text-[11px] text-desk-ink-muted"
+            className="rounded-[3px] border border-desk-border/70 bg-desk-muted px-2 py-0.5 font-mono text-[11px] text-desk-ink-muted"
           >
             {item}
           </span>
         ))}
         {project.tech.length > 3 && (
-          <span className="rounded-md px-1.5 py-0.5 font-mono text-[11px] text-desk-ink-muted">
+          <span className="px-1.5 py-0.5 font-mono text-[11px] text-desk-ink-muted">
             +{project.tech.length - 3}
           </span>
         )}
