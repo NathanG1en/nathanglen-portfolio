@@ -61,8 +61,11 @@ const MAX_WAKE = 48;
 
 const BRIDGES: { t: number; kind: "wood" | "stone" }[] = [
   { t: 0.17, kind: "wood" },
+  { t: 0.34, kind: "wood" },
   { t: 0.52, kind: "stone" },
+  { t: 0.7, kind: "wood" },
   { t: 0.85, kind: "wood" },
+  { t: 0.97, kind: "stone" },
 ];
 
 export function riverCenterX(wy: number, viewW: number): number {
