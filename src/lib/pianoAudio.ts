@@ -1,7 +1,7 @@
 export type PianoVoice = "piano" | "rhodes" | "celesta";
 
 export const PIANO_VOICES: { id: PianoVoice; label: string }[] = [
-  { id: "piano", label: "Upright" },
+  { id: "piano", label: "Grand Piano" },
   { id: "rhodes", label: "Rhodes" },
   { id: "celesta", label: "Celesta" },
 ];
@@ -23,11 +23,51 @@ export const THOUSAND_MILES_RIFF: RiffStep[] = [
   { notes: ["F#5"], durationMs: 760 },
 ];
 
+const SHARP_TO_FLAT: Record<string, string> = {
+  "F#4": "Gb4",
+  "G#4": "Ab4",
+  "A#4": "Bb4",
+  "C#5": "Db5",
+  "D#5": "Eb5",
+  "F#5": "Gb5",
+  "G#5": "Ab5",
+  "A#5": "Bb5",
+};
+
+const FREQ_MAP: { note: string; freq: number }[] = [
+  { note: "F4", freq: 349.23 },
+  { note: "Gb4", freq: 369.99 },
+  { note: "G4", freq: 392.0 },
+  { note: "Ab4", freq: 415.3 },
+  { note: "A4", freq: 440.0 },
+  { note: "Bb4", freq: 466.16 },
+  { note: "B4", freq: 493.88 },
+  { note: "C5", freq: 523.25 },
+  { note: "Db5", freq: 554.37 },
+  { note: "D5", freq: 587.33 },
+  { note: "Eb5", freq: 622.25 },
+  { note: "E5", freq: 659.25 },
+  { note: "F5", freq: 698.46 },
+  { note: "Gb5", freq: 739.99 },
+  { note: "G5", freq: 783.99 },
+  { note: "Ab5", freq: 830.61 },
+  { note: "A5", freq: 880.0 },
+  { note: "Bb5", freq: 932.33 },
+  { note: "B5", freq: 987.77 },
+];
+
+const VOICE_FOLDERS: Record<PianoVoice, string> = {
+  piano: "/sounds/soundfont/acoustic_grand_piano",
+  rhodes: "/sounds/soundfont/electric_piano_1",
+  celesta: "/sounds/soundfont/celesta",
+};
+
 class PianoSoundEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private reverbNode: ConvolverNode | null = null;
-  private hammerBuffer: AudioBuffer | null = null;
+  private sampleCache = new Map<string, AudioBuffer>();
+  private pendingLoads = new Map<string, Promise<AudioBuffer | null>>();
 
   private ensureContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
@@ -43,36 +83,27 @@ class PianoSoundEngine {
       this.ctx = ctx;
 
       const master = ctx.createGain();
-      master.gain.value = 0.55;
+      master.gain.value = 0.65;
       master.connect(ctx.destination);
       this.masterGain = master;
 
-      // Short, warm wooden-room impulse response for natural bloom
-      const irLen = Math.floor(ctx.sampleRate * 0.75);
+      // Gentle concert hall / room impulse response for acoustic depth
+      const irLen = Math.floor(ctx.sampleRate * 0.85);
       const ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
       for (let ch = 0; ch < 2; ch++) {
         const data = ir.getChannelData(ch);
         for (let i = 0; i < irLen; i++) {
-          const decay = Math.pow(1 - i / irLen, 3.2);
-          data[i] = (Math.random() * 2 - 1) * decay * 0.35;
+          const decay = Math.pow(1 - i / irLen, 3.5);
+          data[i] = (Math.random() * 2 - 1) * decay * 0.28;
         }
       }
       const convolver = ctx.createConvolver();
       convolver.buffer = ir;
       const wet = ctx.createGain();
-      wet.gain.value = 0.24;
+      wet.gain.value = 0.18;
       convolver.connect(wet);
       wet.connect(master);
       this.reverbNode = convolver;
-
-      // Tiny felt-hammer thump noise buffer (25ms)
-      const hLen = Math.floor(ctx.sampleRate * 0.025);
-      const hBuf = ctx.createBuffer(1, hLen, ctx.sampleRate);
-      const hData = hBuf.getChannelData(0);
-      for (let i = 0; i < hLen; i++) {
-        hData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / hLen, 2);
-      }
-      this.hammerBuffer = hBuf;
     }
 
     if (this.ctx.state === "suspended") {
@@ -81,172 +112,159 @@ class PianoSoundEngine {
     return this.ctx;
   }
 
-  play(freq: number, voice: PianoVoice = "piano", sustainSec = 1.25): void {
+  normalizeNote(note: string): string {
+    return SHARP_TO_FLAT[note] || note;
+  }
+
+  resolveNoteName(target: number | string): string {
+    if (typeof target === "string") {
+      return this.normalizeNote(target);
+    }
+    // Find closest note by frequency
+    let closest = FREQ_MAP[0].note;
+    let minDiff = Infinity;
+    for (const item of FREQ_MAP) {
+      const diff = Math.abs(item.freq - target);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = item.note;
+      }
+    }
+    return closest;
+  }
+
+  async loadSample(voice: PianoVoice, noteName: string): Promise<AudioBuffer | null> {
+    const norm = this.normalizeNote(noteName);
+    const cacheKey = `${voice}:${norm}`;
+
+    if (this.sampleCache.has(cacheKey)) {
+      return this.sampleCache.get(cacheKey)!;
+    }
+
+    if (this.pendingLoads.has(cacheKey)) {
+      return this.pendingLoads.get(cacheKey)!;
+    }
+
+    const ctx = this.ensureContext();
+    if (!ctx) return null;
+
+    const folder = VOICE_FOLDERS[voice];
+    const url = `${folder}/${norm}.mp3`;
+
+    const loadPromise = (async () => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const arrayBuf = await res.arrayBuffer();
+        const audioBuf = await new Promise<AudioBuffer>((resolve, reject) => {
+          ctx.decodeAudioData(arrayBuf, resolve, reject);
+        });
+        this.sampleCache.set(cacheKey, audioBuf);
+        return audioBuf;
+      } catch {
+        return null;
+      } finally {
+        this.pendingLoads.delete(cacheKey);
+      }
+    })();
+
+    this.pendingLoads.set(cacheKey, loadPromise);
+    return loadPromise;
+  }
+
+  preloadVoice(voice: PianoVoice = "piano"): void {
+    if (typeof window === "undefined") return;
+    this.ensureContext();
+    const commonNotes = [
+      "F4", "Gb4", "G4", "Ab4", "A4", "Bb4", "B4",
+      "C5", "Db5", "D5", "Eb5", "E5", "F5", "Gb5", "G5", "Ab5", "A5", "Bb5", "B5",
+    ];
+    for (const note of commonNotes) {
+      this.loadSample(voice, note).catch(() => {});
+    }
+  }
+
+  play(target: number | string, voice: PianoVoice = "piano", sustainSec = 1.35): void {
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain) return;
 
-    const now = ctx.currentTime;
-    const voiceBus = ctx.createGain();
+    const noteName = this.resolveNoteName(target);
+    const cacheKey = `${voice}:${noteName}`;
+    const cachedBuffer = this.sampleCache.get(cacheKey);
 
-    // Route dry + subtle room reverb
-    const dry = ctx.createGain();
-    dry.gain.value = 0.88;
-    voiceBus.connect(dry);
-    dry.connect(this.masterGain);
-    if (this.reverbNode) {
-      voiceBus.connect(this.reverbNode);
+    if (cachedBuffer) {
+      this.triggerSample(ctx, cachedBuffer, sustainSec);
+      return;
     }
 
-    if (voice === "piano") {
-      this.triggerUprightPiano(ctx, voiceBus, freq, now, sustainSec);
-    } else if (voice === "rhodes") {
-      this.triggerRhodes(ctx, voiceBus, freq, now, sustainSec);
-    } else {
-      this.triggerCelesta(ctx, voiceBus, freq, now, sustainSec);
-    }
+    // If not cached yet, initiate load immediately for subsequent hits
+    this.loadSample(voice, noteName).then((buf) => {
+      if (buf && this.sampleCache.has(cacheKey)) {
+        // Sample cached for next time
+      }
+    });
+
+    // Instant graceful fallback so no note is silent on first press
+    this.triggerFallbackSynth(ctx, target, voice, sustainSec);
   }
 
-  private triggerUprightPiano(
+  private triggerSample(ctx: AudioContext, buffer: AudioBuffer, sustainSec: number) {
+    if (!this.masterGain) return;
+
+    const now = ctx.currentTime;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.95, now);
+    // Smooth natural release matching real acoustic piano damping
+    const releaseStart = Math.min(now + sustainSec * 0.8, now + buffer.duration * 0.85);
+    const endTime = Math.min(now + sustainSec + 0.35, now + buffer.duration);
+    env.gain.setValueAtTime(0.95, releaseStart);
+    env.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+    source.connect(env);
+    env.connect(this.masterGain);
+    if (this.reverbNode) {
+      env.connect(this.reverbNode);
+    }
+
+    source.start(now);
+    source.stop(endTime);
+  }
+
+  private triggerFallbackSynth(
     ctx: AudioContext,
-    out: GainNode,
-    freq: number,
-    now: number,
+    target: number | string,
+    voice: PianoVoice,
     sustainSec: number
   ) {
-    // Dynamic brightness low-pass filter (bright felt strike -> warm wooden decay)
-    const filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.Q.value = 0.9;
-    filter.frequency.setValueAtTime(Math.min(6200, freq * 8.5), now);
-    filter.frequency.exponentialRampToValueAtTime(
-      Math.max(420, freq * 2.1),
-      now + 0.28
-    );
+    if (!this.masterGain) return;
+
+    let freq = 440;
+    if (typeof target === "number") {
+      freq = target;
+    } else {
+      const match = FREQ_MAP.find((m) => m.note === this.normalizeNote(target));
+      if (match) freq = match.freq;
+    }
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    osc.type = voice === "celesta" ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(freq, now);
 
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.32, now + 0.008);
-    env.gain.exponentialRampToValueAtTime(0.11, now + 0.22);
+    env.gain.linearRampToValueAtTime(0.25, now + 0.01);
     env.gain.exponentialRampToValueAtTime(0.0008, now + sustainSec);
 
-    filter.connect(env);
-    env.connect(out);
+    osc.connect(env);
+    env.connect(this.masterGain);
+    if (this.reverbNode) env.connect(this.reverbNode);
 
-    // Weighted harmonics + slight unison detuning for authentic string body
-    const partials: { ratio: number; detune: number; amp: number; type: OscillatorType }[] = [
-      { ratio: 1, detune: -3.2, amp: 0.48, type: "triangle" },
-      { ratio: 1, detune: 3.2, amp: 0.44, type: "sine" },
-      { ratio: 2, detune: 1.5, amp: 0.26, type: "sine" },
-      { ratio: 3, detune: -1.5, amp: 0.12, type: "sine" },
-      { ratio: 4, detune: 0, amp: 0.06, type: "sine" },
-    ];
-
-    for (const p of partials) {
-      const osc = ctx.createOscillator();
-      const pGain = ctx.createGain();
-      osc.type = p.type;
-      osc.frequency.setValueAtTime(freq * p.ratio, now);
-      osc.detune.setValueAtTime(p.detune, now);
-      pGain.gain.setValueAtTime(p.amp, now);
-      osc.connect(pGain);
-      pGain.connect(filter);
-      osc.start(now);
-      osc.stop(now + sustainSec + 0.05);
-    }
-
-    // Soft felt hammer strike transient
-    if (this.hammerBuffer) {
-      const noise = ctx.createBufferSource();
-      noise.buffer = this.hammerBuffer;
-      const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = Math.min(2800, freq * 3.5);
-      bp.Q.value = 1.4;
-      const hGain = ctx.createGain();
-      hGain.gain.value = 0.14;
-      noise.connect(bp);
-      bp.connect(hGain);
-      hGain.connect(out);
-      noise.start(now);
-    }
-  }
-
-  private triggerRhodes(
-    ctx: AudioContext,
-    out: GainNode,
-    freq: number,
-    now: number,
-    sustainSec: number
-  ) {
-    // Warm fundamental body
-    const body = ctx.createOscillator();
-    body.type = "sine";
-    body.frequency.setValueAtTime(freq, now);
-
-    const subWarmth = ctx.createOscillator();
-    subWarmth.type = "triangle";
-    subWarmth.frequency.setValueAtTime(freq, now);
-    subWarmth.detune.setValueAtTime(4, now);
-
-    const bodyEnv = ctx.createGain();
-    bodyEnv.gain.setValueAtTime(0.0001, now);
-    bodyEnv.gain.linearRampToValueAtTime(0.32, now + 0.01);
-    bodyEnv.gain.exponentialRampToValueAtTime(0.0008, now + sustainSec * 1.15);
-
-    const subGain = ctx.createGain();
-    subGain.gain.value = 0.28;
-
-    body.connect(bodyEnv);
-    subWarmth.connect(subGain);
-    subGain.connect(bodyEnv);
-    bodyEnv.connect(out);
-
-    // Classic electric-piano tine bell overtone on attack
-    const tine = ctx.createOscillator();
-    tine.type = "sine";
-    tine.frequency.setValueAtTime(freq * 4, now);
-    const tineEnv = ctx.createGain();
-    tineEnv.gain.setValueAtTime(0.0001, now);
-    tineEnv.gain.linearRampToValueAtTime(0.09, now + 0.004);
-    tineEnv.gain.exponentialRampToValueAtTime(0.0005, now + 0.16);
-
-    tine.connect(tineEnv);
-    tineEnv.connect(out);
-
-    body.start(now);
-    subWarmth.start(now);
-    tine.start(now);
-    body.stop(now + sustainSec * 1.2);
-    subWarmth.stop(now + sustainSec * 1.2);
-    tine.stop(now + 0.2);
-  }
-
-  private triggerCelesta(
-    ctx: AudioContext,
-    out: GainNode,
-    freq: number,
-    now: number,
-    sustainSec: number
-  ) {
-    const partials = [
-      { ratio: 1, amp: 0.34, dur: sustainSec },
-      { ratio: 2, amp: 0.16, dur: sustainSec * 0.7 },
-      { ratio: 3.01, amp: 0.08, dur: 0.35 },
-    ];
-
-    for (const p of partials) {
-      const osc = ctx.createOscillator();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq * p.ratio, now);
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(p.amp, now + 0.005);
-      env.gain.exponentialRampToValueAtTime(0.0005, now + p.dur);
-      osc.connect(env);
-      env.connect(out);
-      osc.start(now);
-      osc.stop(now + p.dur + 0.04);
-    }
+    osc.start(now);
+    osc.stop(now + sustainSec + 0.05);
   }
 }
 

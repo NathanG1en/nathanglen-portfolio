@@ -50,6 +50,10 @@ export default function PianoCard() {
   const [isPlayingRiff, setIsPlayingRiff] = useState(false);
   const [voice, setVoice] = useState<PianoVoice>("piano");
 
+  useEffect(() => {
+    pianoEngine.preloadVoice(voice);
+  }, [voice]);
+
   const playNotes = (notes: string[], durationMs = 450, chosenVoice = voice) => {
     const matched = notes
       .map((n) => ALL_KEYS.find((k) => k.note === n))

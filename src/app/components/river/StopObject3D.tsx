@@ -66,6 +66,12 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
   const pianoVoiceRef = useRef<PianoVoice>("piano");
   pianoVoiceRef.current = pianoVoice;
 
+  useEffect(() => {
+    if (kind === "piano") {
+      pianoEngine.preloadVoice(pianoVoice);
+    }
+  }, [kind, pianoVoice]);
+
   const keyPressRef = useRef<Record<string, number>>({});
   const bounceRef = useRef({ y: 0, vy: 0, squash: 1 });
   const pulseRef = useRef(0);
