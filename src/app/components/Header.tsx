@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
@@ -26,9 +27,14 @@ export default function Header() {
           href="/"
           className="flex items-center gap-2.5 font-pixel text-base font-bold tracking-tight text-desk-ink transition-opacity hover:opacity-80"
         >
-          <span
-            className="inline-block h-3 w-3 rounded-[2px] border border-desk-border bg-river"
-            aria-hidden="true"
+          <Image
+            src="/images/logo.png"
+            alt="Nathan Glen"
+            width={28}
+            height={28}
+            priority
+            unoptimized
+            className="h-7 w-7 object-contain [image-rendering:pixelated]"
           />
           <span>Nathan Glen</span>
         </Link>

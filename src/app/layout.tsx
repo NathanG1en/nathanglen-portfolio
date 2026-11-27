@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   title: "Nathan Glen",
   description:
     "Data Science & Economics at UF. Bioinformatics research, software, and a few things outside of work.",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/apple-icon.png",
+  },
 };
 
 const themeInitScript = `
