@@ -5,10 +5,8 @@ import * as THREE from "three";
 import { Play, Square } from "lucide-react";
 import type { StopObjectKind } from "@/data/riverStops";
 import {
-  PIANO_VOICES,
   THOUSAND_MILES_RIFF,
   pianoEngine,
-  type PianoVoice,
 } from "@/lib/pianoAudio";
 
 interface StopObject3DProps {
@@ -62,15 +60,12 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
   const [webglFailed, setWebglFailed] = useState(false);
   const [sportBall, setSportBall] = useState<"pickleball" | "basketball">("pickleball");
   const [isPlayingRiff, setIsPlayingRiff] = useState(false);
-  const [pianoVoice, setPianoVoice] = useState<PianoVoice>("piano");
-  const pianoVoiceRef = useRef<PianoVoice>("piano");
-  pianoVoiceRef.current = pianoVoice;
 
   useEffect(() => {
     if (kind === "piano") {
-      pianoEngine.preloadVoice(pianoVoice);
+      pianoEngine.preload();
     }
-  }, [kind, pianoVoice]);
+  }, [kind]);
 
   const keyPressRef = useRef<Record<string, number>>({});
   const bounceRef = useRef({ y: 0, vy: 0, squash: 1 });
@@ -78,9 +73,9 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
   const spinBoostRef = useRef({ vx: 0, vy: 0 });
   const riffTimersRef = useRef<number[]>([]);
 
-  const playPianoFreq = (label: string, freq: number) => {
+  const playPianoNote = (label: string) => {
     keyPressRef.current[label] = 1;
-    pianoEngine.play(freq, pianoVoiceRef.current, 1.15);
+    pianoEngine.play(label, 1.15);
   };
 
   const toggleRiff = () => {
@@ -97,7 +92,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
       const id = window.setTimeout(() => {
         for (const noteLabel of step.notes) {
           const found = PIANO_NOTES.find((n) => n.label === noteLabel);
-          if (found) playPianoFreq(found.label, found.freq);
+          if (found) playPianoNote(found.label);
         }
       }, elapsed);
       riffTimersRef.current.push(id);
@@ -411,7 +406,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
           const hitMesh = hits[0].object;
           if (kind === "piano") {
             const matched = pianoKeyMeshes.find((k) => k.mesh === hitMesh);
-            if (matched) playPianoFreq(matched.label, matched.freq);
+            if (matched) playPianoNote(matched.label);
           } else if (kind === "ball") {
             bounceRef.current.vy = 5.4;
             bounceRef.current.squash = 1.18;
@@ -538,27 +533,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
 
       {/* Extra interactive controls for Piano & Court balls */}
       {kind === "piano" && (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div
-            className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-[11px]"
-            role="group"
-            aria-label="Piano sound"
-          >
-            {PIANO_VOICES.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setPianoVoice(item.id)}
-                className={`rounded-[2px] px-2 py-0.5 font-semibold transition-colors ${
-                  pianoVoice === item.id
-                    ? "bg-desk-surface text-desk-ink shadow-sm"
-                    : "text-desk-ink-muted hover:text-desk-ink"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+        <div className="mt-2.5 flex items-center justify-end">
           <button
             type="button"
             onClick={toggleRiff}

@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Play, Square, Volume2 } from "lucide-react";
 import FieldCard from "../FieldCard";
 import {
-  PIANO_VOICES,
   THOUSAND_MILES_RIFF,
   pianoEngine,
-  type PianoVoice,
 } from "@/lib/pianoAudio";
 
 interface PianoKey {
@@ -48,13 +46,12 @@ export default function PianoCard() {
   const timersRef = useRef<number[]>([]);
   const [activeNotes, setActiveNotes] = useState<string[]>([]);
   const [isPlayingRiff, setIsPlayingRiff] = useState(false);
-  const [voice, setVoice] = useState<PianoVoice>("piano");
 
   useEffect(() => {
-    pianoEngine.preloadVoice(voice);
-  }, [voice]);
+    pianoEngine.preload();
+  }, []);
 
-  const playNotes = (notes: string[], durationMs = 450, chosenVoice = voice) => {
+  const playNotes = (notes: string[], durationMs = 450) => {
     const matched = notes
       .map((n) => ALL_KEYS.find((k) => k.note === n))
       .filter((k): k is PianoKey => Boolean(k));
@@ -69,7 +66,7 @@ export default function PianoCard() {
     }, Math.min(durationMs, 240));
 
     for (const key of matched) {
-      pianoEngine.play(key.freq, chosenVoice, durationMs / 1000 + 0.75);
+      pianoEngine.play(key.note, durationMs / 1000 + 0.75);
     }
   };
 
@@ -91,7 +88,7 @@ export default function PianoCard() {
 
     THOUSAND_MILES_RIFF.forEach((step) => {
       const id = window.setTimeout(() => {
-        playNotes(step.notes, step.durationMs + 220, voice);
+        playNotes(step.notes, step.durationMs + 220);
       }, elapsed);
       timersRef.current.push(id);
       elapsed += step.durationMs;
@@ -122,46 +119,23 @@ export default function PianoCard() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div
-            className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-xs"
-            role="group"
-            aria-label="Piano sound"
-          >
-            {PIANO_VOICES.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setVoice(item.id)}
-                className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
-                  voice === item.id
-                    ? "bg-desk-surface text-desk-ink shadow-sm"
-                    : "text-desk-ink-muted hover:text-desk-ink"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={playRiff}
-            className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
-          >
-            {isPlayingRiff ? (
-              <>
-                <Square className="h-3 w-3 fill-current" />
-                Stop
-              </>
-            ) : (
-              <>
-                <Play className="h-3 w-3 fill-current" />
-                Play riff
-              </>
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={playRiff}
+          className="wood-button inline-flex items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
+        >
+          {isPlayingRiff ? (
+            <>
+              <Square className="h-3 w-3 fill-current" />
+              Stop
+            </>
+          ) : (
+            <>
+              <Play className="h-3 w-3 fill-current" />
+              Play riff
+            </>
+          )}
+        </button>
       </div>
 
       {/* Mahogany wood piano casing */}
