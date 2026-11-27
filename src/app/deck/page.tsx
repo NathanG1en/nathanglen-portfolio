@@ -118,7 +118,7 @@ export default function DeckPage() {
                   Nathan Glen
                 </h1>
                 <p className="mt-2 text-base leading-relaxed text-desk-ink-muted">
-                  Hi, I&rsquo;m Nathan! I&rsquo;m a Data Science graduate from UF (&rsquo;26). I&rsquo;m currently working at Deutsche Bank as a Technical Analyst. In this site, you can see my past experiences &amp; interests in a (hopefully) interesting format!
+                  Hi, I&rsquo;m Nathan! I&rsquo;m a Data Science graduate from UF (&rsquo;26). I&rsquo;m currently working at Deutsche Bank as a Technical Analyst. On this site, you can see my past experiences &amp; interests in a (hopefully) interesting format!
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">

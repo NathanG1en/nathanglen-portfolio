@@ -29,7 +29,7 @@ export const RIVER_STOPS: RiverStop[] = [
     label: "Headwaters",
     title: "Nathan Glen",
     subtitle: "Technical Analyst @ Deutsche Bank · UF ’26",
-    body: "Welcome downstream. Currently working as a Technical Analyst at Deutsche Bank (previously Data & Analytics Intern at Universal Music Group). Scroll, use arrow keys, or click stops along the banks to drift past what I'm building and doing off the clock.",
+    body: "I'm currently working as a Technical Analyst @ Deutsche Bank (prev Data & Analytics @ Universal Music Group).",
     objectKind: "compass",
     objectHint: "Drag to spin the brass river compass",
     links: [
@@ -58,8 +58,8 @@ export const RIVER_STOPS: RiverStop[] = [
     bank: "left",
     label: "Graim Lab",
     title: "Comparative Oncology Research",
-    subtitle: "Graim Lab · UF CISE · BMC Cancer (2026)",
-    body: "Co-authored a BMC Cancer study with Dr. Kiley Graim analyzing 11 tumor types across canine and human cancers to evaluate how closely dog models mirror human oncology.",
+    subtitle: "Graim Lab · UF CISE",
+    body: "Contributed to research projects in Bioinformatics. My first project lived in the realm of comparative oncology, specifically, comparing dogs as models for human cancers. I've also done some data-processing/engineerings/tooling work!",
     objectKind: "helix",
     objectHint: "Drag the 3D helix to inspect · click to pulse",
     links: [
@@ -108,7 +108,7 @@ export const RIVER_STOPS: RiverStop[] = [
     label: "Riverside Courts",
     title: "Pickleball & Basketball",
     subtitle: "Off-clock",
-    body: "When I'm away from my laptop, I'm usually playing pickleball or pickup basketball.",
+    body: "When I'm away from my laptop, I'm usually playing pickleball or pickup basketball (poorly).",
     objectKind: "ball",
     objectHint: "Click the 3D ball to bounce it · toggle sport below",
   },
@@ -120,7 +120,7 @@ export const RIVER_STOPS: RiverStop[] = [
     label: "Trailhead",
     title: "Walking, Learning & Beyond",
     subtitle: "Coursework · Outdoors · Wildcard",
-    body: "Long walks, runs, university coursework across stats/CS/econ, and an interactive pixel-art Pokédex.",
+    body: "Here's the end of the journey. You can imagine anything that wasn't upstream that's in the deck being here, as well as anything I didn't include!",
     objectKind: "trail",
     objectHint: "Drag the 3D trail marker to spin",
     links: [
