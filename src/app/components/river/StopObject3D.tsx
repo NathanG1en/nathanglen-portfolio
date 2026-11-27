@@ -5,8 +5,10 @@ import * as THREE from "three";
 import { Play, Square } from "lucide-react";
 import type { StopObjectKind } from "@/data/riverStops";
 import {
+  PIANO_VOICES,
   THOUSAND_MILES_RIFF,
   pianoEngine,
+  type PianoVoice,
 } from "@/lib/pianoAudio";
 
 interface StopObject3DProps {
@@ -60,12 +62,15 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
   const [webglFailed, setWebglFailed] = useState(false);
   const [sportBall, setSportBall] = useState<"pickleball" | "basketball">("pickleball");
   const [isPlayingRiff, setIsPlayingRiff] = useState(false);
+  const [pianoVoice, setPianoVoice] = useState<PianoVoice>("grand");
+  const pianoVoiceRef = useRef<PianoVoice>("grand");
+  pianoVoiceRef.current = pianoVoice;
 
   useEffect(() => {
     if (kind === "piano") {
-      pianoEngine.preload();
+      pianoEngine.preload(pianoVoice);
     }
-  }, [kind]);
+  }, [kind, pianoVoice]);
 
   const keyPressRef = useRef<Record<string, number>>({});
   const bounceRef = useRef({ y: 0, vy: 0, squash: 1 });
@@ -75,7 +80,7 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
 
   const playPianoNote = (label: string) => {
     keyPressRef.current[label] = 1;
-    pianoEngine.play(label, 1.15);
+    pianoEngine.play(label, pianoVoiceRef.current, 1.15);
   };
 
   const toggleRiff = () => {
@@ -533,7 +538,27 @@ export default function StopObject3D({ kind, isDark }: StopObject3DProps) {
 
       {/* Extra interactive controls for Piano & Court balls */}
       {kind === "piano" && (
-        <div className="mt-2.5 flex items-center justify-end">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div
+            className="flex rounded-[4px] border-2 border-desk-border bg-desk-muted p-0.5 font-pixel text-[11px]"
+            role="group"
+            aria-label="Instrument sound"
+          >
+            {PIANO_VOICES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setPianoVoice(item.id)}
+                className={`rounded-[2px] px-2 py-0.5 font-semibold transition-colors ${
+                  pianoVoice === item.id
+                    ? "bg-desk-surface text-desk-ink shadow-sm"
+                    : "text-desk-ink-muted hover:text-desk-ink"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={toggleRiff}

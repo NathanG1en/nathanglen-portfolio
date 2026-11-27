@@ -1,3 +1,11 @@
+export type PianoVoice = "grand" | "honkytonk" | "oboe";
+
+export const PIANO_VOICES: { id: PianoVoice; label: string }[] = [
+  { id: "grand", label: "Grand" },
+  { id: "honkytonk", label: "Honky-Tonk" },
+  { id: "oboe", label: "Oboe" },
+];
+
 export interface RiffStep {
   notes: string[];
   durationMs: number;
@@ -48,7 +56,11 @@ const FREQ_MAP: { note: string; freq: number }[] = [
   { note: "B5", freq: 987.77 },
 ];
 
-const SOUNDFONT_DIR = "/sounds/soundfont/acoustic_grand_piano";
+const VOICE_FOLDERS: Record<PianoVoice, string> = {
+  grand: "/sounds/soundfont/acoustic_grand_piano",
+  honkytonk: "/sounds/soundfont/honkytonk_piano",
+  oboe: "/sounds/soundfont/oboe",
+};
 
 const ALL_PIANO_NOTES = [
   "F4", "Gb4", "G4", "Ab4", "A4", "Bb4", "B4",
@@ -61,7 +73,7 @@ class PianoSoundEngine {
   private reverbNode: ConvolverNode | null = null;
   private sampleCache = new Map<string, AudioBuffer>();
   private pendingLoads = new Map<string, Promise<AudioBuffer | null>>();
-  private preloaded = false;
+  private preloadedVoices = new Set<PianoVoice>();
 
   private ensureContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
@@ -81,14 +93,14 @@ class PianoSoundEngine {
       master.connect(ctx.destination);
       this.masterGain = master;
 
-      // Gentle natural acoustic room bloom for the piano
+      // Gentle natural acoustic room bloom
       const irLen = Math.floor(ctx.sampleRate * 0.8);
       const ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
       for (let ch = 0; ch < 2; ch++) {
         const data = ir.getChannelData(ch);
         for (let i = 0; i < irLen; i++) {
           const decay = Math.pow(1 - i / irLen, 3.2);
-          data[i] = (Math.random() * 2 - 1) * decay * 0.22;
+          data[i] = (Math.random() * 2 - 1) * decay * 0.2;
         }
       }
       const convolver = ctx.createConvolver();
@@ -126,21 +138,23 @@ class PianoSoundEngine {
     return closest;
   }
 
-  async loadSample(noteName: string): Promise<AudioBuffer | null> {
+  async loadSample(voice: PianoVoice, noteName: string): Promise<AudioBuffer | null> {
     const norm = this.normalizeNote(noteName);
+    const cacheKey = `${voice}:${norm}`;
 
-    if (this.sampleCache.has(norm)) {
-      return this.sampleCache.get(norm)!;
+    if (this.sampleCache.has(cacheKey)) {
+      return this.sampleCache.get(cacheKey)!;
     }
 
-    if (this.pendingLoads.has(norm)) {
-      return this.pendingLoads.get(norm)!;
+    if (this.pendingLoads.has(cacheKey)) {
+      return this.pendingLoads.get(cacheKey)!;
     }
 
     const ctx = this.ensureContext();
     if (!ctx) return null;
 
-    const url = `${SOUNDFONT_DIR}/${norm}.mp3`;
+    const folder = VOICE_FOLDERS[voice];
+    const url = `${folder}/${norm}.mp3`;
 
     const loadPromise = (async () => {
       try {
@@ -150,34 +164,35 @@ class PianoSoundEngine {
         const audioBuf = await new Promise<AudioBuffer>((resolve, reject) => {
           ctx.decodeAudioData(arrayBuf, resolve, reject);
         });
-        this.sampleCache.set(norm, audioBuf);
+        this.sampleCache.set(cacheKey, audioBuf);
         return audioBuf;
       } catch {
         return null;
       } finally {
-        this.pendingLoads.delete(norm);
+        this.pendingLoads.delete(cacheKey);
       }
     })();
 
-    this.pendingLoads.set(norm, loadPromise);
+    this.pendingLoads.set(cacheKey, loadPromise);
     return loadPromise;
   }
 
-  preload(): void {
-    if (typeof window === "undefined" || this.preloaded) return;
-    this.preloaded = true;
+  preload(voice: PianoVoice = "grand"): void {
+    if (typeof window === "undefined" || this.preloadedVoices.has(voice)) return;
+    this.preloadedVoices.add(voice);
     this.ensureContext();
     for (const note of ALL_PIANO_NOTES) {
-      this.loadSample(note).catch(() => {});
+      this.loadSample(voice, note).catch(() => {});
     }
   }
 
-  play(target: number | string, sustainSec = 1.35): void {
+  play(target: number | string, voice: PianoVoice = "grand", sustainSec = 1.35): void {
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain) return;
 
     const noteName = this.resolveNoteName(target);
-    const cachedBuffer = this.sampleCache.get(noteName);
+    const cacheKey = `${voice}:${noteName}`;
+    const cachedBuffer = this.sampleCache.get(cacheKey);
 
     if (cachedBuffer) {
       this.triggerSample(ctx, cachedBuffer, sustainSec);
@@ -185,7 +200,7 @@ class PianoSoundEngine {
     }
 
     // Load and play as soon as decoded
-    this.loadSample(noteName).then((buf) => {
+    this.loadSample(voice, noteName).then((buf) => {
       if (buf && this.ctx) {
         this.triggerSample(this.ctx, buf, sustainSec);
       }
