@@ -18,6 +18,7 @@ export const PROJECTS: ProjectItem[] = [
       "Full-stack PWA for court management, live scoring, and player leaderboards. Uses simulated annealing matchmaking to balance skill, playing time, and partner variety alongside an adaptive Elo system.",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Simulated Annealing", "Elo"],
     link: "https://github.com/NathanG1en/Pickleball-Matcher",
+    liveUrl: "https://db-pickleball.netlify.app/",
     image: "/images/pickleball_matchmaker.png",
     featured: true,
   },

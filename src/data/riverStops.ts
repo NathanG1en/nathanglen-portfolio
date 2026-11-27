@@ -84,7 +84,7 @@ export const RIVER_STOPS: RiverStop[] = [
     links: [
       {
         label: "Pickleball Matchmaker",
-        href: "https://github.com/NathanG1en/Pickleball-Matcher",
+        href: "https://db-pickleball.netlify.app/",
         external: true,
       },
       {
