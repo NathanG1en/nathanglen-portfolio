@@ -34,23 +34,27 @@ const RESEARCH_ENTRIES: DeckEntry[] = RESEARCH_ITEMS.map((item, idx) => ({
   isPrimary: idx === 0,
 }));
 
+const byId = (id: string): ProjectItem =>
+  PROJECTS.find((p) => p.id === id) ?? PROJECTS[0];
+
 const BASE_DECK: DeckEntry[] = [
   { id: "experience", category: "work", kind: "experience" },
+  { id: "proj-pickleball", category: "work", kind: "project", project: byId("pickleball-matchmaker") },
   { id: "piano", category: "hobbies", kind: "piano" },
-  { id: "proj-rays", category: "work", kind: "project", project: PROJECTS[0] },
+  { id: "proj-rays", category: "work", kind: "project", project: byId("rays-capstone") },
   ...RESEARCH_ENTRIES,
   { id: "court", category: "hobbies", kind: "court" },
-  { id: "proj-sublease", category: "work", kind: "project", project: PROJECTS[1] },
+  { id: "proj-sublease", category: "work", kind: "project", project: byId("gatorsubleasing") },
   { id: "miles", category: "hobbies", kind: "miles" },
-  { id: "proj-nutri", category: "work", kind: "project", project: PROJECTS[2] },
+  { id: "proj-nutri", category: "work", kind: "project", project: byId("nutribuddy") },
   { id: "learning", category: "research", kind: "learning" },
-  { id: "proj-health", category: "work", kind: "project", project: PROJECTS[4] },
+  { id: "proj-health", category: "work", kind: "project", project: byId("health-buddy") },
   { id: "pokemon", category: "hobbies", kind: "pokemon" },
-  { id: "proj-fpdc", category: "work", kind: "project", project: PROJECTS[3] },
-  { id: "proj-bio", category: "work", kind: "project", project: PROJECTS[5] },
-  { id: "proj-alp", category: "work", kind: "project", project: PROJECTS[6] },
-  { id: "proj-snacks", category: "work", kind: "project", project: PROJECTS[7] },
-  { id: "proj-sentiment", category: "work", kind: "project", project: PROJECTS[8] },
+  { id: "proj-fpdc", category: "work", kind: "project", project: byId("uf-fpdc") },
+  { id: "proj-bio", category: "work", kind: "project", project: byId("bioinformatics-project") },
+  { id: "proj-alp", category: "work", kind: "project", project: byId("alp-chatbot") },
+  { id: "proj-snacks", category: "work", kind: "project", project: byId("smart-snacks") },
+  { id: "proj-sentiment", category: "work", kind: "project", project: byId("text-sentiment") },
 ];
 
 const FILTERS: { id: DeckFilter; label: string }[] = [

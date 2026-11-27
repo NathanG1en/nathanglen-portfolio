@@ -77,11 +77,16 @@ export const RIVER_STOPS: RiverStop[] = [
     bank: "right",
     label: "Project Wharf",
     title: "Things I've Built",
-    subtitle: "Rays Capstone · GatorSubleasing · NutriBuddy",
-    body: "From predicting MLB strikeouts with XGBoost & SHAP to shipping Next.js student housing tools and BERT-powered nutrition label generators.",
+    subtitle: "Pickleball Matchmaker · Rays Capstone · GatorSubleasing",
+    body: "From building a full-stack Pickleball Matchmaker PWA with simulated annealing & adaptive Elo to predicting MLB strikeouts with XGBoost & SHAP and shipping Next.js student housing tools.",
     objectKind: "baseball",
     objectHint: "Flick or click the 3D baseball to spin it",
     links: [
+      {
+        label: "Pickleball Matchmaker",
+        href: "https://github.com/NathanG1en/Pickleball-Matcher",
+        external: true,
+      },
       {
         label: "Rays Capstone",
         href: "https://github.com/NathanG1en/baseball-research",
@@ -90,11 +95,6 @@ export const RIVER_STOPS: RiverStop[] = [
       {
         label: "GatorSubleasing",
         href: "https://www.gatorsubleasing.com/",
-        external: true,
-      },
-      {
-        label: "NutriBuddy",
-        href: "https://github.com/NathanG1en/NutriBuddy",
         external: true,
       },
     ],

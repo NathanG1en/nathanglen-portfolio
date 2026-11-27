@@ -18,7 +18,7 @@ export const Featured: Story = {
   },
   play: async ({ canvas, userEvent, args }) => {
     const card = canvas.getByRole("button", {
-      name: /open details for tampa bay rays capstone/i,
+      name: /open details for pickleball matchmaker/i,
     });
     await userEvent.click(card);
     await expect(args.onSelect).toHaveBeenCalledWith(PROJECTS[0]);

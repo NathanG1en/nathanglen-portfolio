@@ -12,6 +12,16 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "pickleball-matchmaker",
+    title: "Pickleball Matchmaker",
+    description:
+      "Full-stack PWA for court management, live scoring, and player leaderboards. Uses simulated annealing matchmaking to balance skill, playing time, and partner variety alongside an adaptive Elo system.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Simulated Annealing", "Elo"],
+    link: "https://github.com/NathanG1en/Pickleball-Matcher",
+    image: "/images/pickleball_matchmaker.png",
+    featured: true,
+  },
+  {
     id: "rays-capstone",
     title: "Tampa Bay Rays Capstone",
     description:
@@ -54,7 +64,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "health-buddy",
     title: "Health Buddy",
     description:
-      "Matched songs from the Spotify API to a user's heart rate using regression modeling in Python.",
+      "One of my first projects posted to github! I Matched songs from the Spotify API to a user's heart rate using regression modeling in Python.",
     tech: ["Python", "Spotify API", "Regression"],
     link: "https://github.com/NathanG1en/apple_health",
     image: "/images/health_buddy_v4.png",
