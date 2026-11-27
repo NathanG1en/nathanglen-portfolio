@@ -33,6 +33,7 @@ export const RIVER_STOPS: RiverStop[] = [
     objectKind: "compass",
     objectHint: "Drag to spin the brass river compass",
     links: [
+      { label: "Experience", href: "/#experience" },
       { label: "Resume (PDF)", href: "/NathanGlenResume.pdf", external: true },
       { label: "GitHub", href: "https://github.com/NathanG1en", external: true },
       { label: "LinkedIn", href: "https://linkedin.com/in/nathan-glen", external: true },
@@ -45,8 +46,8 @@ export const RIVER_STOPS: RiverStop[] = [
     bank: "right",
     label: "Piano Gazebo",
     title: "Learning Piano",
-    subtitle: "Beginner · practicing \"A Thousand Miles\"",
-    body: "Still early on in learning piano—mostly figuring out chords and working through Vanessa Carlton's \"A Thousand Miles\" bit by bit.",
+    subtitle: "Beginner · \"A Thousand Miles\"",
+    body: "I'm a beginner on piano—hit Play riff or click the keys directly and see if you can recognize the song I'm learning.",
     objectKind: "piano",
     objectHint: "Click the 3D keys directly or press Play Riff",
   },
@@ -67,7 +68,7 @@ export const RIVER_STOPS: RiverStop[] = [
         href: "https://link.springer.com/article/10.1186/s12885-026-16813-6",
         external: true,
       },
-      { label: "Research notes", href: "/deck#research" },
+      { label: "Research notes", href: "/#research" },
     ],
   },
   {
@@ -119,12 +120,12 @@ export const RIVER_STOPS: RiverStop[] = [
     label: "Trailhead",
     title: "Walking, Learning & Beyond",
     subtitle: "Coursework · Outdoors · Wildcard",
-    body: "Long walks, runs, university coursework across stats/CS/econ, and a small nod to a favorite childhood team.",
+    body: "Long walks, runs, university coursework across stats/CS/econ, and an interactive pixel-art Pokédex.",
     objectKind: "trail",
     objectHint: "Drag the 3D trail marker to spin",
     links: [
-      { label: "Coursework", href: "/deck#learning" },
-      { label: "Get in touch", href: "/deck#contact" },
+      { label: "Coursework", href: "/#learning" },
+      { label: "Get in touch", href: "/#contact" },
     ],
   },
 ];
