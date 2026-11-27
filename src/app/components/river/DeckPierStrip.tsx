@@ -106,7 +106,7 @@ export default function DeckPierStrip() {
   return (
     <button
       type="button"
-      onClick={() => router.push("/")}
+      onClick={() => router.push("/river")}
       aria-label="Board the boat and return to the river"
       className="wood-panel group relative block h-28 w-full overflow-hidden rounded-[6px] border-2 border-desk-border bg-desk-muted shadow-card transition-all hover:-translate-y-0.5 hover:border-desk-border-strong hover:shadow-card-hover lg:w-80"
     >

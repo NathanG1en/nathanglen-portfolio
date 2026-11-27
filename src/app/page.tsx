@@ -1,5 +1,5 @@
-import RiverExperience from "@/app/components/river/RiverExperience";
+import DeckPage from "./deck/page";
 
 export default function HomePage() {
-  return <RiverExperience />;
+  return <DeckPage />;
 }

@@ -51,7 +51,7 @@ export default function RiverExperience() {
   }, []);
 
   const handleEnterDeck = useCallback(() => {
-    router.push("/deck");
+    router.push("/");
   }, [router]);
 
   const handleWalkerStopNear = useCallback((stop: RiverStop) => {
@@ -207,7 +207,7 @@ export default function RiverExperience() {
         )}
 
         <Link
-          href="/deck"
+          href="/"
           className="wood-button pointer-events-auto inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border-2 border-desk-border bg-accent px-3.5 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
         >
           Go to Deck
@@ -263,7 +263,7 @@ export default function RiverExperience() {
 
           <div className="mt-4 flex flex-wrap gap-2 border-t-2 border-desk-border pt-3">
             <Link
-              href="/deck"
+              href="/"
               className="wood-button inline-flex items-center gap-1 rounded-[4px] border-2 border-desk-border bg-accent px-3 py-1.5 font-pixel text-xs font-semibold text-accent-ink transition-opacity hover:opacity-90"
             >
               Open on Deck

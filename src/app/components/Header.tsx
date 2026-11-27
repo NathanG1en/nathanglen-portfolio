@@ -8,8 +8,8 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_LINKS = [
-  { href: "/", label: "River" },
-  { href: "/deck", label: "Deck" },
+  { href: "/", label: "Deck" },
+  { href: "/river", label: "River" },
 ];
 
 export default function Header() {
@@ -17,8 +17,8 @@ export default function Header() {
   const { theme, toggleTheme, mounted } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isRiver = pathname === "/" || pathname === "/preview";
-  const isDeck = pathname?.startsWith("/deck");
+  const isRiver = pathname?.startsWith("/river") || pathname === "/preview";
+  const isDeck = pathname === "/" || pathname?.startsWith("/deck");
 
   return (
     <header className="sticky top-0 z-40 w-full border-b-2 border-desk-border bg-desk-surface/95 backdrop-blur-md">
@@ -42,7 +42,7 @@ export default function Header() {
         {/* Primary River / Deck switcher */}
         <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
-            const active = link.href === "/" ? isRiver : isDeck;
+            const active = link.href === "/river" ? isRiver : isDeck;
 
             return (
               <Link
@@ -102,7 +102,7 @@ export default function Header() {
         <div className="border-t-2 border-desk-border bg-desk-surface px-5 py-3 md:hidden">
           <nav className="flex flex-col gap-1.5" aria-label="Mobile">
             {NAV_LINKS.map((link) => {
-              const active = link.href === "/" ? isRiver : isDeck;
+              const active = link.href === "/river" ? isRiver : isDeck;
 
               return (
                 <Link
