@@ -26,7 +26,7 @@ export default function ResearchCard() {
             Graim Lab — Comparative Oncology &amp; COSMIC Bias
           </h3>
           <p className="mt-1 text-xs text-desk-ink-muted">
-            Dr. Kiley Graim · UF CISE · Jan 2025 – Present
+            Dr. Kiley Graim · UF CISE · Jan 2025 – Jun 2026
           </p>
 
           <p className="mt-3 text-sm leading-relaxed text-desk-ink-muted">

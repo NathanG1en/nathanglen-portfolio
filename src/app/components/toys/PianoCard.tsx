@@ -118,7 +118,7 @@ export default function PianoCard() {
             Learning Piano
           </h3>
           <p className="mt-1 text-sm text-desk-ink-muted">
-            Beginner — working through &ldquo;A Thousand Miles&rdquo;.
+            I&rsquo;m a beginner, hit the riff button and tell me if you can recognize the song I&rsquo;m learning!
           </p>
         </div>
 
@@ -133,11 +133,10 @@ export default function PianoCard() {
                 key={item.id}
                 type="button"
                 onClick={() => setVoice(item.id)}
-                className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
-                  voice === item.id
-                    ? "bg-desk-surface text-desk-ink shadow-sm"
-                    : "text-desk-ink-muted hover:text-desk-ink"
-                }`}
+                className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${voice === item.id
+                  ? "bg-desk-surface text-desk-ink shadow-sm"
+                  : "text-desk-ink-muted hover:text-desk-ink"
+                  }`}
               >
                 {item.label}
               </button>
@@ -176,11 +175,10 @@ export default function PianoCard() {
                 type="button"
                 aria-label={`Play ${key.note}`}
                 onPointerDown={() => playNotes([key.note])}
-                className={`relative flex flex-1 items-end justify-center rounded-b-[3px] border-2 pb-2 font-mono text-[10px] transition-all duration-75 ${
-                  active
-                    ? "translate-y-0.5 border-accent bg-accent-soft text-accent shadow-none"
-                    : "border-[#5a3b24] bg-[#fbf4e4] text-[#5d4531] shadow-[inset_0_-4px_0_#d8c7a8] hover:bg-[#fff9ec]"
-                }`}
+                className={`relative flex flex-1 items-end justify-center rounded-b-[3px] border-2 pb-2 font-mono text-[10px] transition-all duration-75 ${active
+                  ? "translate-y-0.5 border-accent bg-accent-soft text-accent shadow-none"
+                  : "border-[#5a3b24] bg-[#fbf4e4] text-[#5d4531] shadow-[inset_0_-4px_0_#d8c7a8] hover:bg-[#fff9ec]"
+                  }`}
               >
                 <span>{key.note.replace(/\d/, "")}</span>
               </button>
@@ -202,11 +200,10 @@ export default function PianoCard() {
                   playNotes([key.note]);
                 }}
                 style={{ left: `calc(${leftPercent}% - 3.2%)` }}
-                className={`absolute top-0 z-20 h-[58%] w-[6.4%] rounded-b-[3px] border-2 transition-all duration-75 ${
-                  active
-                    ? "translate-y-0.5 border-accent bg-accent text-accent-ink"
-                    : "border-[#140d08] bg-[#2a1d14] text-[#f5ebd5] shadow-[inset_0_-4px_0_#140d08] hover:bg-[#3a291d]"
-                }`}
+                className={`absolute top-0 z-20 h-[58%] w-[6.4%] rounded-b-[3px] border-2 transition-all duration-75 ${active
+                  ? "translate-y-0.5 border-accent bg-accent text-accent-ink"
+                  : "border-[#140d08] bg-[#2a1d14] text-[#f5ebd5] shadow-[inset_0_-4px_0_#140d08] hover:bg-[#3a291d]"
+                  }`}
               />
             );
           })}

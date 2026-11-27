@@ -28,8 +28,8 @@ export const RIVER_STOPS: RiverStop[] = [
     bank: "left",
     label: "Headwaters",
     title: "Nathan Glen",
-    subtitle: "UF ’26 · Data Science & Economics",
-    body: "Welcome downstream. Scroll, use arrow keys, or click stops along the banks to drift past what I'm building, studying, and doing off the clock.",
+    subtitle: "Technical Analyst @ Deutsche Bank · UF ’26",
+    body: "Welcome downstream. Currently working as a Technical Analyst at Deutsche Bank (previously Data & Analytics Intern at Universal Music Group). Scroll, use arrow keys, or click stops along the banks to drift past what I'm building and doing off the clock.",
     objectKind: "compass",
     objectHint: "Drag to spin the brass river compass",
     links: [

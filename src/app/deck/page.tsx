@@ -7,6 +7,7 @@ import { PROJECTS, type ProjectItem } from "@/data/projects";
 import ProjectCard from "@/app/components/ProjectCard";
 import ProjectModal from "@/app/components/ProjectModal";
 import ResearchCard from "@/app/components/ResearchCard";
+import ExperienceCard from "@/app/components/ExperienceCard";
 import PianoCard from "@/app/components/toys/PianoCard";
 import CourtCard from "@/app/components/toys/CourtCard";
 import MilesCard from "@/app/components/toys/MilesCard";
@@ -20,9 +21,11 @@ type DeckFilter = "all" | "work" | "research" | "hobbies";
 type DeckEntry =
   | { id: string; category: "hobbies"; kind: "piano" | "court" | "miles" | "pokemon" }
   | { id: string; category: "research"; kind: "research" | "learning" }
+  | { id: string; category: "work"; kind: "experience" }
   | { id: string; category: "work"; kind: "project"; project: ProjectItem };
 
 const BASE_DECK: DeckEntry[] = [
+  { id: "experience", category: "work", kind: "experience" },
   { id: "piano", category: "hobbies", kind: "piano" },
   { id: "proj-rays", category: "work", kind: "project", project: PROJECTS[0] },
   { id: "research-graim", category: "research", kind: "research" },
@@ -42,7 +45,7 @@ const BASE_DECK: DeckEntry[] = [
 
 const FILTERS: { id: DeckFilter; label: string }[] = [
   { id: "all", label: "Everything" },
-  { id: "work", label: "Projects" },
+  { id: "work", label: "Experience & Projects" },
   { id: "research", label: "Research & Coursework" },
   { id: "hobbies", label: "Hobbies" },
 ];
@@ -101,10 +104,7 @@ export default function DeckPage() {
                   Nathan Glen
                 </h1>
                 <p className="mt-2 text-base leading-relaxed text-desk-ink-muted">
-                  Data Science &amp; Economics at UF (&rsquo;26). Doing
-                  bioinformatics research in the Graim Lab, building software
-                  and models, and spending the rest of my time on a court, at a
-                  piano, or out walking.
+                  Hi, I&rsquo;m Nathan! I&rsquo;m a Data Science graduate from UF (&rsquo;26). I&rsquo;m currently working at Deutsche Bank as a Technical Analyst. In this site, you can see my past experiences &amp; interests in a (hopefully) interesting format!
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -164,11 +164,10 @@ export default function DeckPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(item.id)}
-                  className={`wood-button rounded-[4px] border-2 px-3.5 py-1.5 font-pixel text-xs font-semibold transition-colors ${
-                    active
-                      ? "border-desk-border-strong bg-accent text-accent-ink"
-                      : "border-desk-border bg-desk-muted text-desk-ink hover:border-desk-border-strong"
-                  }`}
+                  className={`wood-button rounded-[4px] border-2 px-3.5 py-1.5 font-pixel text-xs font-semibold transition-colors ${active
+                    ? "border-desk-border-strong bg-accent text-accent-ink"
+                    : "border-desk-border bg-desk-muted text-desk-ink hover:border-desk-border-strong"
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -213,6 +212,8 @@ export default function DeckPage() {
                 return <PokemonWildcard key={entry.id} />;
               case "research":
                 return <ResearchCard key={entry.id} />;
+              case "experience":
+                return <ExperienceCard key={entry.id} />;
               case "learning":
                 return <LearningCard key={entry.id} />;
               case "project":
