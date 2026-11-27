@@ -15,7 +15,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "pickleball-matchmaker",
     title: "Pickleball Matchmaker",
     description:
-      "Full-stack PWA for court management, live scoring, and player leaderboards. Uses simulated annealing matchmaking to balance skill, playing time, and partner variety alongside an adaptive Elo system.",
+      "I've recently gotten really in to pickleball. I wanted a way to speed up what happens in-between my friend group's games, choosing teams & who plays against who. So, my coworker and I created a PWA that handles balanced match creation, elo-tracking, & game hosting! \n (still looking for a good name...)",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Simulated Annealing", "Elo"],
     link: "https://github.com/NathanG1en/Pickleball-Matcher",
     liveUrl: "https://db-pickleball.netlify.app/",

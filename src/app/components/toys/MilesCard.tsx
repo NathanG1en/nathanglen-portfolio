@@ -27,7 +27,7 @@ export default function MilesCard() {
             Running &amp; Walking
           </h3>
           <p className="mt-1 text-sm text-desk-ink-muted">
-            Outdoors to clear my head.
+            I be doing this to clear my head.
           </p>
         </div>
 
@@ -35,22 +35,20 @@ export default function MilesCard() {
           <button
             type="button"
             onClick={() => setMode("run")}
-            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
-              mode === "run"
-                ? "bg-desk-surface text-desk-ink shadow-sm"
-                : "text-desk-ink-muted hover:text-desk-ink"
-            }`}
+            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${mode === "run"
+              ? "bg-desk-surface text-desk-ink shadow-sm"
+              : "text-desk-ink-muted hover:text-desk-ink"
+              }`}
           >
             Run
           </button>
           <button
             type="button"
             onClick={() => setMode("walk")}
-            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${
-              mode === "walk"
-                ? "bg-desk-surface text-desk-ink shadow-sm"
-                : "text-desk-ink-muted hover:text-desk-ink"
-            }`}
+            className={`rounded-[2px] px-2.5 py-0.5 font-semibold transition-colors ${mode === "walk"
+              ? "bg-desk-surface text-desk-ink shadow-sm"
+              : "text-desk-ink-muted hover:text-desk-ink"
+              }`}
           >
             Walk
           </button>
