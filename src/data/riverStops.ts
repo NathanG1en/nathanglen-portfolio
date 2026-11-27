@@ -56,12 +56,19 @@ export const RIVER_STOPS: RiverStop[] = [
     t: 0.43,
     bank: "left",
     label: "Graim Lab",
-    title: "Bioinformatics Research",
-    subtitle: "Comparative Oncology · UF CISE",
-    body: "Working with Dr. Kiley Graim on whether COSMIC gene annotation bias skews how canine cancer models are judged for human translation.",
+    title: "Comparative Oncology Research",
+    subtitle: "Graim Lab · UF CISE · BMC Cancer (2026)",
+    body: "Co-authored a BMC Cancer study with Dr. Kiley Graim analyzing 11 tumor types across canine and human cancers to evaluate how closely dog models mirror human oncology.",
     objectKind: "helix",
     objectHint: "Drag the 3D helix to inspect · click to pulse",
-    links: [{ label: "Read research notes", href: "/deck#research" }],
+    links: [
+      {
+        label: "Read paper (BMC Cancer)",
+        href: "https://link.springer.com/article/10.1186/s12885-026-16813-6",
+        external: true,
+      },
+      { label: "Research notes", href: "/deck#research" },
+    ],
   },
   {
     id: "mound",

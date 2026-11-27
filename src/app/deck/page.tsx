@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { FileText, Github, Linkedin, Mail, RotateCcw, Shuffle } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
+import { RESEARCH_ITEMS, type ResearchItem } from "@/data/research";
 import ProjectCard from "@/app/components/ProjectCard";
 import ProjectModal from "@/app/components/ProjectModal";
 import ResearchCard from "@/app/components/ResearchCard";
@@ -20,15 +21,24 @@ type DeckFilter = "all" | "work" | "research" | "hobbies";
 
 type DeckEntry =
   | { id: string; category: "hobbies"; kind: "piano" | "court" | "miles" | "pokemon" }
-  | { id: string; category: "research"; kind: "research" | "learning" }
+  | { id: string; category: "research"; kind: "research"; research: ResearchItem; isPrimary?: boolean }
+  | { id: string; category: "research"; kind: "learning" }
   | { id: string; category: "work"; kind: "experience" }
   | { id: string; category: "work"; kind: "project"; project: ProjectItem };
+
+const RESEARCH_ENTRIES: DeckEntry[] = RESEARCH_ITEMS.map((item, idx) => ({
+  id: `research-${item.id}`,
+  category: "research",
+  kind: "research",
+  research: item,
+  isPrimary: idx === 0,
+}));
 
 const BASE_DECK: DeckEntry[] = [
   { id: "experience", category: "work", kind: "experience" },
   { id: "piano", category: "hobbies", kind: "piano" },
   { id: "proj-rays", category: "work", kind: "project", project: PROJECTS[0] },
-  { id: "research-graim", category: "research", kind: "research" },
+  ...RESEARCH_ENTRIES,
   { id: "court", category: "hobbies", kind: "court" },
   { id: "proj-sublease", category: "work", kind: "project", project: PROJECTS[1] },
   { id: "miles", category: "hobbies", kind: "miles" },
@@ -211,7 +221,13 @@ export default function DeckPage() {
               case "pokemon":
                 return <PokemonWildcard key={entry.id} />;
               case "research":
-                return <ResearchCard key={entry.id} />;
+                return (
+                  <ResearchCard
+                    key={entry.id}
+                    item={entry.research}
+                    id={entry.isPrimary ? "research" : `research-${entry.research.id}`}
+                  />
+                );
               case "experience":
                 return <ExperienceCard key={entry.id} />;
               case "learning":
